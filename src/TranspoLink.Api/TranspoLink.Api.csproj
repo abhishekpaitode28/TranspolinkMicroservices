@@ -5,6 +5,12 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
   <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.4">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+  <ItemGroup>
     <ProjectReference Include="..\TranspoLink.SharedKernel\TranspoLink.SharedKernel.csproj" />
     <ProjectReference Include="..\TranspoLink.Modules.Identity\TranspoLink.Modules.Identity.csproj" />
     <ProjectReference Include="..\TranspoLink.Modules.Incident\TranspoLink.Modules.Incident.csproj" />
