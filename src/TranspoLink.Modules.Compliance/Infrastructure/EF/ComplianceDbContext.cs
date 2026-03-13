@@ -1,14 +1,9 @@
-using System.Reflection;
 using Microsoft.EntityFrameworkCore;
 using TranspoLink.Modules.Compliance.Entities;
 
 namespace TranspoLink.Modules.Compliance.Infrastructure.EF
 {
-<<<<<<< HEAD
-	public class ComplianceDbContext(DbContextOptions options) : DbContext(options)
-=======
 	public class ComplianceDbContext(DbContextOptions<ComplianceDbContext> options) : DbContext(options)
->>>>>>> 002dce0b69cc789c304c0a3e004c1c98fbc84aea
 	{
 		public DbSet<Audit> Audits { get; set; }
 		public DbSet<ComplianceRecord> ComplianceRecords { get; set; }
