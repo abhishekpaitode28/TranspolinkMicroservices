@@ -1,6 +1,5 @@
 using Microsoft.EntityFrameworkCore;
-using projectfinal.Controllers.data;
-
+using TranspoLink.Modules.Compliance.Infrastructure.EF;
 using TranspoLink.SharedKernel.Interfaces;
 
 var builder = WebApplication.CreateBuilder(args);
