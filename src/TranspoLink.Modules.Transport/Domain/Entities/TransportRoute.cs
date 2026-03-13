@@ -11,11 +11,11 @@ namespace TranspoLink
 
         public int OperatorID { get; set; }
 
-        public string Type { get; set; }
+        public string? Type { get; set; }
 
-        public string StartPoint { get; set; }
+        public string? StartPoint { get; set; }
 
-        public string Endpoint { get; set; }
+        public string? Endpoint { get; set; }
 
         public StatusType Status { get; set; }
 
