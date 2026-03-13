@@ -1,4 +1,10 @@
-// IncidentId, OfficerId, Actions, Date, Status
-namespace TranspoLink;
+public class Resolution : BaseEntity
+{
+    public Guid IncidentId { get; set; } // FK to Incident
+    public Guid OfficerId { get; set; } // Logical Link to User Module (Officer)
+    public string Actions { get; set; }
+    public DateTime Date { get; set; }
+    public string Status { get; set; }
 
-// TODO: Implement
+    public virtual Incident Incident { get; set; }
+}
