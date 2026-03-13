@@ -1,3 +1,5 @@
+using TranspoLink.SharedKernel.Entities;
+namespace TranspoLink;
 public class Incident : BaseEntity
 {
     // ReporterID is a Logical Link to User Module's GUID
