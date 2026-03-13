@@ -1,3 +1,5 @@
+using TranspoLink.SharedKernel.Entities;
+namespace TranspoLink;
 public class Resolution : BaseEntity
 {
     public Guid IncidentId { get; set; } // FK to Incident
