@@ -1,5 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using TranspoLink.Modules.Traffic.Domain.Entities;
+using TranspoLink.Modules.Traffic.Entities;
+
 
 
 namespace TranspoLink.Modules.Traffic.Infrastructure.EF
