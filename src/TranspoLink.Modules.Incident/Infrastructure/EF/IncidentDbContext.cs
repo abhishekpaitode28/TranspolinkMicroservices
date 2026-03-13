@@ -1,3 +1,9 @@
+using Microsoft.EntityFrameworkCore;
+
+using TranspoLink.Modules.Incident;
+
+namespace TranspoLink.Modules.Incident.Infrastructure.EF; // Dot notation is better
+
 public class TrafficDbContext : DbContext
 {
     public TrafficDbContext(DbContextOptions<TrafficDbContext> options) : base(options) { }
@@ -10,9 +16,10 @@ public class TrafficDbContext : DbContext
         // Incident Configuration
         modelBuilder.Entity<Incident>(entity =>
         {
+            // 'Id' is inherited from BaseEntity
             entity.HasKey(e => e.Id);
-            entity.Property(e => e.Id).HasColumnName("IncidentID"); // Renaming GUID to IncidentID
-            
+            entity.Property(e => e.Id).HasColumnName("IncidentID");
+
             entity.Property(e => e.Type).IsRequired().HasMaxLength(50);
             entity.Property(e => e.Status).HasDefaultValue("Pending");
         });
@@ -21,9 +28,9 @@ public class TrafficDbContext : DbContext
         modelBuilder.Entity<Resolution>(entity =>
         {
             entity.HasKey(e => e.Id);
-            entity.Property(e => e.Id).HasColumnName("ResolutionID"); // Renaming GUID to ResolutionID
+            entity.Property(e => e.Id).HasColumnName("ResolutionID");
 
-            // Local Foreign Key Relation
+            // Local Foreign Key Relation (Within the same module)
             entity.HasOne(r => r.Incident)
                   .WithMany(i => i.Resolutions)
                   .HasForeignKey(r => r.IncidentId);
