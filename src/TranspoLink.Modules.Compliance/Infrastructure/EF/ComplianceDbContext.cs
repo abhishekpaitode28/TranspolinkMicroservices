@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using TranspoLink.Modules.Compliance.Entities;
 
-namespace projectfinal.Controllers.data
+namespace TranspoLink.Modules.Compliance.Infrastructure.EF
 {
 	//hello world hari
 	public class ComplianceDbContext(DbContextOptions options) : DbContext(options)
