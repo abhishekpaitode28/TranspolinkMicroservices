@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 using Microsoft.EntityFrameworkCore;
-using TranspoLink.Modules.Traffic.Domain.Entities;
+using TranspoLink.Modules.Traffic.Entities;
 
 namespace TranspoLink.Modules.Traffic.Infrastructure.Data
 {

@@ -1,26 +1,21 @@
-using System.ComponentModel.DataAnnotations.Schema;
-using TranspoLink.Modules.Traffic.Domain.Entities;
 using TranspoLink.SharedKernel.Entities;
+using TranspoLink.SharedKernel.Enums;
 
-namespace TranspoLink.Modules.Traffic.Domain.Entities
+namespace TranspoLink.Modules.Traffic.Entities;
+
+public class TrafficFlow : BaseEntity
 {
-	public class TrafficFlow : BaseEntity
-	{
-		public Guid SegmentId { get; set; }
-		[ForeignKey("SegmentId")]
-		public RoadSegment Segment { get; set; } = null!;
-		public int Volume { get; set; }
-		public decimal Speed { get; set; }
-		public DateTime Date { get; set; }
-		public TrafficStatus status {  get; set; }
 
-	}
+	public Guid SegmentId { get; set; }
 
-	public enum TrafficStatus
-	{
-		Normal = 0,
-		Congested = 1,
-		Blocked = 2
-	}
+	
+	public virtual RoadSegment RoadSegment { get; set; } = null!;
 
+	public int Volume { get; set; } 
+
+	public double Speed { get; set; } 
+
+	public DateTime ObservationDate { get; set; } = DateTime.UtcNow;
+
+	public StatusType Status { get; set; } = StatusType.Active;
 }
