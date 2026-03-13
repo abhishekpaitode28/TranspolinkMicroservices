@@ -1,6 +1,11 @@
+<<<<<<< HEAD
 using System.ComponentModel.DataAnnotations.Schema;
 using TranspoLink.SharedKernel.Entities;
 using TranspoLink.SharedKernel.Enums;
+=======
+// ComplianceId, EntityId, Type, Result, Date, Notes
+namespace TranspoLink.Modules.Compliance.Domain.Entities;
+>>>>>>> Road_&_Traffic_Flow_Monitoring
 
 namespace TranspoLink.Modules.Compliance.Entities;
 
