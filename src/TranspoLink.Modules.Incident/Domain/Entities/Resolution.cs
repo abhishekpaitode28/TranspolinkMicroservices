@@ -1,5 +1,6 @@
 using TranspoLink.SharedKernel.Entities;
-namespace TranspoLink;
+
+namespace TranspoLink.Modules.Incident;
 public class Resolution : BaseEntity
 {
     public Guid IncidentId { get; set; } // FK to Incident
