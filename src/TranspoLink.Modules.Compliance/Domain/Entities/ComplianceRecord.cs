@@ -1,4 +1,4 @@
 // ComplianceId, EntityId, Type, Result, Date, Notes
-namespace TranspoLink;
+namespace TranspoLink.Modules.Compliance.Domain.Entities;
 
 // TODO: Implement
