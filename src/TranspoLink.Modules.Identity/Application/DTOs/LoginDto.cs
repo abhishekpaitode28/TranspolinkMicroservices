@@ -1,4 +1,13 @@
-// Login request: Email + Password
-namespace TranspoLink;
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
 
-// TODO: Implement
+namespace TranspoLink.Modules.Identity.Application.DTOs
+{
+    public class LoginDto
+    {
+        public string Email    { get; set; }
+
+        public string Password { get; set; }
+    }
+}
