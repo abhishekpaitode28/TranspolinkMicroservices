@@ -1,13 +1,15 @@
-﻿using Microsoft.AspNetCore.Identity;
-using Microsoft.Extensions.Configuration;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IdentityModel.Tokens.Jwt;
+using System.Security.Claims;
+using System.Security.Cryptography;
 using System.Text;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Configuration;
+using Microsoft.IdentityModel.Tokens;
 using TranspoLink.Modules.Identity.Application.Interfaces;
 using TranspoLink.Modules.Identity.Domain.Entities;
-using System.Security.Claims;
-using Microsoft.IdentityModel.Tokens;
+using TranspoLink.SharedKernel.Constants;
 
 namespace TranspoLink.Modules.Identity.Application.Services
 {
@@ -24,7 +26,7 @@ namespace TranspoLink.Modules.Identity.Application.Services
         }
 
 
-        public async Task<string> GenerateToken(ApplicationUser user)
+        public async Task<string> GenerateAccessToken(ApplicationUser user)
         {
             var roles= await _userManager.GetRolesAsync(user);
 
@@ -32,6 +34,11 @@ namespace TranspoLink.Modules.Identity.Application.Services
             {
                  new Claim(JwtRegisteredClaimNames.Sub, user.Id.ToString()),
                  new Claim(JwtRegisteredClaimNames.Email, user.Email),
+                 new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
+                 new Claim(AppConstants.JwtClaimUserId,user.Id.ToString()),
+                 new Claim(AppConstants.JwtClaimName,user.FullName),
+                 new Claim(AppConstants.JwtClaimEmail,user.Email),
+                 new Claim(AppConstants.JwtClaimRole,string.Join(",",roles))
             };
 
             foreach(var role in roles)
@@ -39,7 +46,7 @@ namespace TranspoLink.Modules.Identity.Application.Services
                 claims.Add(new Claim(ClaimTypes.Role, role));
             }
 
-            var key= new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_configuration["Jwt:SecretKey"]));
+            var key= new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_configuration["Jwt:Key"]));
 
             var creds= new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
 
@@ -57,12 +64,15 @@ namespace TranspoLink.Modules.Identity.Application.Services
         }
 
 
-        public RefreshToken GetRefreshToken()
+        public RefreshToken GenerateRefreshToken(string ipAddress)
         {
             return new RefreshToken()
             {
-                Token = Guid.NewGuid().ToString(),
-                Expires = DateTime.UtcNow.AddDays(7)
+                Id = Guid.NewGuid(),
+                Token = Convert.ToBase64String(RandomNumberGenerator.GetBytes(64)),
+                Expires = DateTime.UtcNow.AddDays(7),
+                CreatedAt = DateTime.UtcNow,
+                CreatedByIp = ipAddress
             };
         }
     }

@@ -11,15 +11,29 @@ namespace TranspoLink.Modules.Identity.Domain.Entities
 
         public string Token { get; set; }
 
-        public DateTime Expires { get; set; }   
+        public DateTime Expires { get; set; }
 
-        public bool IsExpired => DateTime.UtcNow >= Expires;
-
+        public string? RevokedReason { get; set; }
         public bool IsRevoked { get; set; }
 
-        public string UserId { get; set; }  
+        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+
+
+        public string CreatedByIp { get; set; } = default!;
+        public Guid UserId { get; set; }  
 
         public ApplicationUser User { get; set; }
+
+
+
+        public bool IsExpired => DateTime.UtcNow >= Expires;
+        public bool IsActive => !IsRevoked && !IsExpired;
+
+        public void Revoke(string reason)
+        {
+            IsRevoked = true;
+            RevokedReason = reason;
+        }
 
 
     }

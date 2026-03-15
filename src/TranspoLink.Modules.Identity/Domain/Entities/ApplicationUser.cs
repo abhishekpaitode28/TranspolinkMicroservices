@@ -1,6 +1,7 @@
 ﻿
 using Microsoft.AspNetCore.Identity;
 using TranspoLink.SharedKernel.Entities;
+using TranspoLink.SharedKernel.Enums;
 
 namespace TranspoLink.Modules.Identity.Domain.Entities
 {
@@ -8,7 +9,7 @@ namespace TranspoLink.Modules.Identity.Domain.Entities
     {
         public string FullName { get; set; }
 
-        public string UserRole { get; set; }
+        public UserRole Role { get; set; }
 
         public bool isActive { get; set; } = true;
 

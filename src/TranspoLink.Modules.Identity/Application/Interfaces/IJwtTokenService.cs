@@ -7,8 +7,7 @@ namespace TranspoLink.Modules.Identity.Application.Interfaces
 {
     public interface IJwtTokenService
     {
-        Task<string> GenerateToken(ApplicationUser user);
-
-        RefreshToken GetRefreshToken();
+        Task<string> GenerateAccessToken(ApplicationUser user);
+        RefreshToken GenerateRefreshToken(string ipAddress);
     }
 }

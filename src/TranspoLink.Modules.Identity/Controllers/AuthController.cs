@@ -1,36 +1,72 @@
-﻿using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using System;
-using System.Collections.Generic;
-using System.Text;
 using TranspoLink.Modules.Identity.Application.DTOs;
 using TranspoLink.Modules.Identity.Application.Interfaces;
-using TranspoLink.Modules.Identity.Domain.Entities;
+using TranspoLink.Modules.Identity.Application.Services;
+using TranspoLink.Modules.Identity.Infrastructure.Services;
+using TranspoLink.SharedKernel.Response;
 
 namespace TranspoLink.Modules.Identity.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
-    public class AuthController
+    public class AuthController : ControllerBase
     {
+        private readonly IAuthService authService;
+        private readonly CurrentUserService currUser;
 
-        private readonly UserManager<ApplicationUser> _userManager;
-        private readonly IJwtTokenService _jwtService;
-        private readonly IdentityDbContext _context;
-        public AuthController(UserManager<ApplicationUser> userManager,IJwtTokenService jwtService,IdentityDbContext context)
+        public AuthController(IAuthService authService, CurrentUserService currUser)
         {
-            this._userManager=userManager;
-            this._jwtService=jwtService;
-            this._context=context;
+            this.authService = authService;
+            this.currUser = currUser;
+            this.currUser = currUser;
         }
 
-        //[HttpPost("Regsiter")]
 
-        //public async Task<IActionResult> Register(RegisterDto dto)
-        //{
+        [HttpPost("register")]
+        [AllowAnonymous]
+        public async Task<IActionResult> Register([FromBody] RegisterDto dto)
+        {
+            var data = await authService.RegisterAsync(dto, currUser.IpAddress);
+            return Created(string.Empty, ApiResponse<AuthResponseDto>.Ok(data, "Registration successful."));
+        }
+
+        [HttpPost]
+        [AllowAnonymous]
+
+        public async Task<IActionResult> Login([FromBody] LoginDto dto)
+        {
+            var data = await authService.LoginAsync(dto, currUser.IpAddress);
+            return Ok(ApiResponse<AuthResponseDto>.Ok(data, "Login successful."));
+        }
+
+        [HttpPost("refresh")]
+        [AllowAnonymous]
+
+        public async Task<IActionResult> RefreshToken([FromBody] RefreshTokenDto dto)
+        {
+            var data = await authService.RefreshTokenAsync(dto.RefreshToken, currUser.IpAddress);
+            return Ok(ApiResponse<AuthResponseDto>.Ok(data, "Token refreshed successfully."));
 
 
-        //}
+        }
+
+        [HttpPost("logout")]
+        [Authorize]
+
+        public async Task<IActionResult> Logout([FromBody] RefreshTokenDto dto)
+        {
+            await authService.RevokeTokenAsync(dto.RefreshToken, currUser.IpAddress);
+            return Ok(ApiResponse<string>.Ok(null!, "Logout successful."));
+        }
+
+        [HttpPost("logout-from-all-devices")]
+        [Authorize]
+        public async Task<IActionResult> LogoutFromAllDevices()
+        {
+            await authService.LogoutAllAsync(currUser.UserGuid, currUser.IpAddress);
+            return Ok(ApiResponse<string>.Ok(null!, "Logged out from all devices successfully."));
+        }
     }
 }

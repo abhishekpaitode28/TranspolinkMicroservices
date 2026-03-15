@@ -1,17 +1,22 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Text;
 
 namespace TranspoLink.Modules.Identity.Application.DTOs
 {
     public class RegisterDto
     {
-        public string FullName { get; set; }
+        [Required, MaxLength(100)]
+        public string FullName { get; set; } = default!;
 
-        public string Email { get; set; }
+        [Required, EmailAddress]
+        public string Email { get; set; } = default!;
 
-        public string Password { get; set; }
+        [Required, MinLength(8)]
+        public string Password { get; set; } = default!;
 
-        public int PhoneNumber { get; set; }    
+        [Required, Phone]
+        public string PhoneNumber { get; set; } = default!;
     }
 }

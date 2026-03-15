@@ -1,7 +1,8 @@
-﻿using Microsoft.AspNetCore.Identity;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using Microsoft.AspNetCore.Identity;
+using TranspoLink.SharedKernel.Enums;
 
 namespace TranspoLink.Modules.Identity.Infrastructure.EF.Data
 {
@@ -9,22 +10,10 @@ namespace TranspoLink.Modules.Identity.Infrastructure.EF.Data
     {
         public static async Task SeedRoles(RoleManager<IdentityRole<Guid>> roleManager)
         {
-            string[] roles = 
-                {
-                "Citizen", 
-                "TrafficOfficer",
-                "TransportOperator",
-                "CityAdmin",
-                "ComplianceOfficer",
-            };
-
-            foreach(var role in roles)
+            foreach (var roleName in Enum.GetNames<UserRole>())
             {
-                if(!await roleManager.RoleExistsAsync(role))
-                {
-                    var r = new IdentityRole<Guid> { Name = role };
-                    await roleManager.CreateAsync(r);
-                }
+                if (!await roleManager.RoleExistsAsync(roleName))
+                    await roleManager.CreateAsync(new IdentityRole<Guid>(roleName));
             }
 
         }
