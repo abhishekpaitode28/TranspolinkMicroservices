@@ -11,7 +11,7 @@ namespace TranspoLink
         public Guid TransportID { get; set; }
 
         [ForeignKey("TransportID")]
-        public TransportRoute Route { get; set; } 
+        public TransportRoute? Route { get; set; } 
 
         public DateTime DepartureTime { get; set; }
 
