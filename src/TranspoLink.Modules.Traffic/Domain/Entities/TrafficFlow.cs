@@ -1,4 +1,3 @@
-
 using TranspoLink.SharedKernel.Entities;
 using TranspoLink.SharedKernel.Enums;
 
