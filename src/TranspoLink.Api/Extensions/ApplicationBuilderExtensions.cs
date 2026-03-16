@@ -1,34 +1,47 @@
-//using Microsoft.AspNetCore.Diagnostics;
+using Microsoft.AspNetCore.Diagnostics;
+using TranspoLink.Api.Middleware;
 
 
-//namespace TranspoLink.Api.Extensions;
+namespace TranspoLink.Api.Extensions;
 
-//public static class ApplicationBuilderExtensions
-//{
-//    public static IApplicationBuilder UseApplicationPipeline(
-//        this IApplicationBuilder app,
-//        IWebHostEnvironment env)
-//    {
-//        // 1. Exception handler — always first so it catches everything below
-//        app.UseMiddleware<ExceptionHandlerMiddleware>();
+public static class ApplicationBuilderExtensions
+{
 
-//        // 2. Request/response logging
-//        app.UseMiddleware<RequestLoggingMiddl>();
+    public static IApplicationBuilder UseApplicationPipeline(
 
-//        // 3. Swagger — development only
-//        if (env.IsDevelopment())
-//        {
-//            app.UseSwagger();
-//            app.UseSwaggerUI();
-//        }
+     this IApplicationBuilder app,
 
-//        // 4. HTTPS redirect
-//        app.UseHttpsRedirection();
+     IWebHostEnvironment env)
 
-//        // 5. Auth — Authentication before Authorization, always
-//        app.UseAuthentication();
-//        app.UseAuthorization();
+    {
+        app.UseMiddleware<ExceptionHandlingMiddleware>();
 
-//        return app;
-//    }
-//}
+
+        if (env.IsDevelopment())
+
+        {
+            app.UseSwagger();
+
+            app.UseSwaggerUI();
+
+            app.UseDeveloperExceptionPage();
+
+        }
+
+        app.UseHttpsRedirection();
+
+
+
+        app.UseRouting();
+
+
+        app.UseAuthentication();
+
+        app.UseAuthorization();
+
+
+        return app;
+
+    }
+
+}
