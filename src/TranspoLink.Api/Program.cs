@@ -1,28 +1,19 @@
-using Microsoft.EntityFrameworkCore;
-using TranspoLink.Modules.Traffic.Infrastructure.EF;
-using TranspoLink.SharedKernel.Interfaces;
+using Microsoft.AspNetCore.Diagnostics;
+using TranspoLink.Api.Extensions;
+
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
+// register each module's services
 
-builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
-builder.Services.AddDbContext<TrafficDbContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("Default")));
+
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
-{
-	app.MapOpenApi();
-}
-
-app.UseHttpsRedirection();
-
-app.UseAuthorization();
+app.UseApplicationPipeline(app.Environment);
 
 app.MapControllers();
+
+
 
 app.Run();

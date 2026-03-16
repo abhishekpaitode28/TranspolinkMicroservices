@@ -1,4 +1,1 @@
-// GetByScope, GetLatest, GetByDateRange
-namespace TranspoLink;
-
-// TODO: Implement
+namespace TranspoLink.Modules.Reporting.Infrastructure.EF.Repositories; 

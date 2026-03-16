@@ -1,4 +1,47 @@
-// Configures middleware pipeline order
-namespace TranspoLink;
+using Microsoft.AspNetCore.Diagnostics;
+using TranspoLink.Api.Middleware;
 
-// TODO: Implement
+
+namespace TranspoLink.Api.Extensions;
+
+public static class ApplicationBuilderExtensions
+{
+
+    public static IApplicationBuilder UseApplicationPipeline(
+
+     this IApplicationBuilder app,
+
+     IWebHostEnvironment env)
+
+    {
+        app.UseMiddleware<ExceptionHandlingMiddleware>();
+
+
+        if (env.IsDevelopment())
+
+        {
+            app.UseSwagger();
+
+            app.UseSwaggerUI();
+
+            app.UseDeveloperExceptionPage();
+
+        }
+
+        app.UseHttpsRedirection();
+
+
+
+        app.UseRouting();
+
+
+        app.UseAuthentication();
+
+        app.UseAuthorization();
+
+
+        return app;
+
+    }
+
+}
