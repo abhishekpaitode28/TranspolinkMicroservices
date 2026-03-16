@@ -13,7 +13,9 @@ namespace TranspoLink.Modules.Identity.Infrastructure.EF.Data
             foreach (var roleName in Enum.GetNames<UserRole>())
             {
                 if (!await roleManager.RoleExistsAsync(roleName))
+                {
                     await roleManager.CreateAsync(new IdentityRole<Guid>(roleName));
+                }
             }
 
         }

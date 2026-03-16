@@ -32,7 +32,7 @@ namespace TranspoLink.Modules.Identity.Controllers
             return Created(string.Empty, ApiResponse<AuthResponseDto>.Ok(data, "Registration successful."));
         }
 
-        [HttpPost]
+        [HttpPost("Login")]
         [AllowAnonymous]
 
         public async Task<IActionResult> Login([FromBody] LoginDto dto)

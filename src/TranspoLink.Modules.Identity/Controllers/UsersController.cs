@@ -92,6 +92,7 @@ namespace TranspoLink.Modules.Identity.Controllers
             return Ok(ApiResponse<UserInfoDto>.Ok(data, "User updated successfully"));
         }
 
+
         /// <summary>
         ///   Changes the password for the specified user.
         /// </summary>
