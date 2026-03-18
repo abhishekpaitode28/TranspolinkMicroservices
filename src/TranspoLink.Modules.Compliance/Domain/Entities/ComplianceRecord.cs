@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations.Schema;
+using System.Text.Json.Serialization;
 using TranspoLink.SharedKernel.Entities;
 using TranspoLink.SharedKernel.Enums;
 
@@ -17,7 +18,7 @@ public class ComplianceRecord : BaseEntity
 	public string? Notes { get; set; }
 
 	public Guid? AuditId { get; set; }
-
+	
 	[ForeignKey("AuditId")]
 	public virtual Audit? Audit { get; set; }
 }
