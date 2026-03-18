@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations.Schema;
+using System.Text.Json.Serialization;
 using TranspoLink.SharedKernel.Entities;
 using TranspoLink.SharedKernel.Enums;
 
@@ -14,6 +15,6 @@ public class Audit : BaseEntity
 	public StatusType Status { get; set; }
 
 	public DateTime AuditDate { get; set; }
-
+	
 	public virtual ICollection<ComplianceRecord> ComplianceRecords { get; set; } = new List<ComplianceRecord>();
 }

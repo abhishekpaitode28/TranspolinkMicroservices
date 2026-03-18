@@ -1,7 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
 
-namespace TranspoLink.Modules.Compliance.Infrastructure.EF;
+namespace TranspoLink.Modules.Compliance.Infrastructure.EF.Repositories.data;
 
 public class ComplianceDbContextFactory : IDesignTimeDbContextFactory<ComplianceDbContext>
 {

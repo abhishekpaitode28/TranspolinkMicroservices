@@ -1,4 +1,7 @@
-// Contract: CreateRecord, GetAudit, CloseAudit, GetFailed
-namespace TranspoLink;
-
-// TODO: Implement
+public interface IComplianceService
+{
+	Task<List<AuditDto>> GetAllAuditsAsync();
+	Task<AuditDto> CreateAuditAsync(CreateAuditRequest request);
+	Task <AuditDto?>GetAuditsAsync(Guid id);
+	Task<AuditDto?> UpdateAuditAsync(Guid id, UpdateAuditRequest request);
+}

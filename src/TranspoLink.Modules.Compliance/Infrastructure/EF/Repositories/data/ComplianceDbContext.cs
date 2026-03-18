@@ -1,7 +1,7 @@
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using TranspoLink.Modules.Compliance.Entities;
 
-namespace TranspoLink.Modules.Compliance.Infrastructure.EF
+namespace TranspoLink.Modules.Compliance.Infrastructure.EF.Repositories.data
 {
 	public class ComplianceDbContext(DbContextOptions<ComplianceDbContext> options) : DbContext(options)
 	{
