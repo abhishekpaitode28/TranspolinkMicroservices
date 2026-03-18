@@ -1,3 +1,8 @@
+using System.ComponentModel.DataAnnotations;
+using System.Net;
+using TranspoLink.SharedKernel.Exceptions;
+using TranspoLink.SharedKernel.Response;
+
 namespace TranspoLink.Api.Middleware
 
 {
@@ -5,13 +10,13 @@ namespace TranspoLink.Api.Middleware
     public class ExceptionHandlingMiddleware
     {
         private readonly RequestDelegate _next;
+        private readonly ILogger<ExceptionHandlingMiddleware> logger;
 
-
-        public ExceptionHandlingMiddleware(RequestDelegate next)
+        public ExceptionHandlingMiddleware(RequestDelegate next,ILogger<ExceptionHandlingMiddleware> logger)
 
         {
             _next = next;
-
+            this.logger = logger;
         }
         public async Task InvokeAsync(HttpContext context)
 
@@ -24,6 +29,7 @@ namespace TranspoLink.Api.Middleware
             catch (Exception ex)
 
             {
+                logger.LogError(ex, "An unhandled exception occured!");
                 await HandleExceptionAsync(context, ex);
 
             }
@@ -31,22 +37,28 @@ namespace TranspoLink.Api.Middleware
         private static Task HandleExceptionAsync(HttpContext context, Exception exception)
 
         {
-
             context.Response.ContentType = "application/json";
 
-            context.Response.StatusCode = 500;
-
-
-            return context.Response.WriteAsJsonAsync(new
-
+            var statusCode = exception switch
             {
+                ValidationException => HttpStatusCode.UnprocessableEntity,
+                NotFoundException=>HttpStatusCode.NotFound,
+                ForbiddenException=>HttpStatusCode.Forbidden,
+                UnauthorizedAccessException=>HttpStatusCode.UnprocessableEntity,
+                _=>HttpStatusCode.InternalServerError
+            };
 
-                error = "Internal Server Error",
+            context.Response.StatusCode = (int)statusCode;
 
-                message = exception.Message
+            var errorMessages = exception.Message
+                .Split(" | ", StringSplitOptions.RemoveEmptyEntries)
+                .ToList();
 
-            });
 
+            var response = ApiResponse<object>.Fail(
+                message: statusCode == HttpStatusCode.InternalServerError ? "An unexpected error occurred." : exception.Message, errors: errorMessages);
+
+            return context.Response.WriteAsJsonAsync(response);
         }
 
     }

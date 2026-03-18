@@ -32,7 +32,7 @@ public static class ApplicationBuilderExtensions
             app.UseSwaggerUI();
 
 
-            app.UseDeveloperExceptionPage();
+            //app.UseDeveloperExceptionPage();
 
 
         }

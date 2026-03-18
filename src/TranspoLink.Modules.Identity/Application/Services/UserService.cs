@@ -121,7 +121,7 @@ namespace TranspoLink.Modules.Identity.Application.Services
 
             if (!result.Succeeded)
             {
-                throw new ValidationException($"Failed to update user: {string.Join(", ", result.Errors.Select(e => e.Description))}");
+                throw new ValidationExceptions($"Failed to update user: {string.Join(", ", result.Errors.Select(e => e.Description))}");
             }
 
             await logService.LogAsync(userId, "Profile Updated", $"UserId={user.Id} role={user.Role}", ip);
@@ -145,7 +145,7 @@ namespace TranspoLink.Modules.Identity.Application.Services
 
             if(!result.Succeeded)
             {
-                throw new ValidationException($"Failed to change password: {string.Join(", ", result.Errors.Select(e => e.Description))}");
+                throw new ValidationExceptions($"Failed to change password: {string.Join(", ", result.Errors.Select(e => e.Description))}");
             }
 
             var activeSessiions= await context.RefreshTokens
