@@ -8,7 +8,7 @@ namespace TranspoLink.SharedKernel.Exceptions;
 /// The message can contain multiple errors joined with " | ".
 ///
 /// Usage — single error:
-///   throw new ValidationException("FromDate must be earlier than ToDate.");
+///   throw new ValidationExceptions("FromDate must be earlier than ToDate.");
 ///
 /// Usage — multiple errors (from validator):
 ///   var errors = new List&lt;string&gt;();
@@ -17,9 +17,9 @@ namespace TranspoLink.SharedKernel.Exceptions;
 ///   if ((dto.ToDate - dto.FromDate).TotalDays > 365)
 ///       errors.Add("Date range cannot exceed 365 days.");
 ///   if (errors.Any())
-///       throw new ValidationException(string.Join(" | ", errors));
+///       throw new ValidationExceptions(string.Join(" | ", errors));
 /// </summary>
-public class ValidationException : Exception
+public class ValidationExceptions : Exception
 {
-    public ValidationException(string message) : base(message) { }
+    public ValidationExceptions(string message) : base(message) { }
 }

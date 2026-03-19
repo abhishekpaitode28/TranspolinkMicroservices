@@ -1,12 +1,10 @@
 using Microsoft.AspNetCore.Diagnostics;
 using TranspoLink.Api.Extensions;
-
+using TranspoLink.Modules.Identity.Infrastructure.DependencyInjection;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// register each module's services
-
-
+builder.Services.AddApplicationServices(builder.Configuration);
 
 var app = builder.Build();
 
@@ -14,6 +12,6 @@ app.UseApplicationPipeline(app.Environment);
 
 app.MapControllers();
 
-
+await app.SeedData();
 
 app.Run();
