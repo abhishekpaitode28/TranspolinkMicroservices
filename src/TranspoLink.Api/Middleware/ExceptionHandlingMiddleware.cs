@@ -1,4 +1,4 @@
-namespace TranspoLink.Api.Middleware
+ namespace TranspoLink.Api.Middleware
 {
     public class ExceptionHandlingMiddleware
     {

@@ -20,7 +20,7 @@ namespace TranspoLink.Modules.Compliance.Infrastructure.DependencyInjection
 
 
 			
-		  services.AddScoped<IComplianceRepository, ComplianceRepository>();
+		    services.AddScoped<IComplianceRepository, ComplianceRepository>();
 			services.AddScoped<IComplianceRecordRepository, ComplianceRecordRepository>();
 
 			// 2. Services (Application Layer)
