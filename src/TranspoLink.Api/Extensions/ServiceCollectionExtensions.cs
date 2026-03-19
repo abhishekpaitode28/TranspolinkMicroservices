@@ -69,7 +69,7 @@ namespace TranspoLink.Api.Extensions
             });
 
             services.AddIdentityModule(config);
-            services
+            
 
             return services;
         }
