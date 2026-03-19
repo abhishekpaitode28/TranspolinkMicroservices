@@ -1,0 +1,24 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.4">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\TranspoLink.SharedKernel\TranspoLink.SharedKernel.csproj" />
+    <ProjectReference Include="..\TranspoLink.Modules.Identity\TranspoLink.Modules.Identity.csproj" />
+    <ProjectReference Include="..\TranspoLink.Modules.Incident\TranspoLink.Modules.Incident.csproj" />
+    <ProjectReference Include="..\TranspoLink.Modules.Traffic\TranspoLink.Modules.Traffic.csproj" />
+    <ProjectReference Include="..\TranspoLink.Modules.Transport\TranspoLink.Modules.Transport.csproj" />
+    <ProjectReference Include="..\TranspoLink.Modules.Compliance\TranspoLink.Modules.Compliance.csproj" />
+    <ProjectReference Include="..\TranspoLink.Modules.Reporting\TranspoLink.Modules.Reporting.csproj" />
+    <ProjectReference Include="..\TranspoLink.Modules.Notification\TranspoLink.Modules.Notification.csproj" />
+  </ItemGroup>
+</Project>
