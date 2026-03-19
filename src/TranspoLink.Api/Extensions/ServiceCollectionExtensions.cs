@@ -1,4 +1,5 @@
 using Microsoft.OpenApi.Models;
+using TranspoLink.Modules.Traffic.Infrastructure.DependencyInjection;
 
 namespace TranspoLink.Api.Extensions
 
@@ -76,8 +77,7 @@ namespace TranspoLink.Api.Extensions
 
             });
 
-
-
+            services.AddTrafficModule(config);
 
             return services;
 
