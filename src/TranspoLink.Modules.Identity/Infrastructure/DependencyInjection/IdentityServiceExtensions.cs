@@ -23,7 +23,7 @@ namespace TranspoLink.Modules.Identity.Infrastructure.DependencyInjection
         {
             // Configuring Entity Framework Core with SQL Server
             services.AddDbContext<ApplicationIdentityDbContext>(options =>
-                options.UseSqlServer(configuration.GetConnectionString("DefaultConnection")));
+                options.UseSqlServer(configuration.GetConnectionString("Default")));
 
             // Configuring ASP.NET Core Identity
             services.AddIdentity<ApplicationUser,IdentityRole<Guid>>(
