@@ -21,7 +21,7 @@ namespace TranspoLink.SharedKernel.Interfaces;
 public interface ICurrentUserService
 {
     // The primary key of the logged-in user (from the userId JWT claim)
-    int UserId { get; }
+    Guid UserId { get; }
 
     // The role of the logged-in user as a string: "Admin", "TrafficOfficer", etc.
     // Matches UserRole enum values exactly
@@ -35,4 +35,6 @@ public interface ICurrentUserService
 
     // True if the request carries a valid JWT and the user is authenticated
     bool IsAuthenticated { get; }
+
+    string IpAddress { get; }
 }
