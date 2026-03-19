@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Diagnostics;
 using TranspoLink.Api.Extensions;
+using TranspoLink.Modules.Identity.Infrastructure.DependencyInjection;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -10,5 +11,7 @@ var app = builder.Build();
 app.UseApplicationPipeline(app.Environment);
 
 app.MapControllers();
+
+await app.SeedData();
 
 app.Run();

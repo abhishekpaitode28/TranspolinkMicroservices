@@ -17,8 +17,6 @@ public class Audit : BaseEntity
 	public StatusType Status { get; set; }
 
 	public DateTime AuditDate { get; set; }
-
-
 	
 	public virtual ICollection<ComplianceRecord> ComplianceRecords { get; set; } = new List<ComplianceRecord>();
 }
