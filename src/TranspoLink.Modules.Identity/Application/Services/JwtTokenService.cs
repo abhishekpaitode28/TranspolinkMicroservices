@@ -38,7 +38,6 @@ namespace TranspoLink.Modules.Identity.Application.Services
                  new Claim(AppConstants.JwtClaimUserId,user.Id.ToString()),
                  new Claim(AppConstants.JwtClaimName,user.FullName),
                  new Claim(AppConstants.JwtClaimEmail,user.Email),
-                 new Claim(AppConstants.JwtClaimRole,string.Join(",",roles))
             };
 
             foreach(var role in roles)

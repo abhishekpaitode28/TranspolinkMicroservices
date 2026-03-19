@@ -39,7 +39,7 @@ public static class ApplicationBuilderExtensions
 
         app.UseHttpsRedirection();
 
-
+        app.UseCors("AllowAll");
 
 
         app.UseRouting();
@@ -57,6 +57,6 @@ public static class ApplicationBuilderExtensions
 
 
     }
-
+      
 
 }

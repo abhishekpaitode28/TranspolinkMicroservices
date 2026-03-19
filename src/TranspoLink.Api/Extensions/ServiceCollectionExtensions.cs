@@ -10,6 +10,23 @@ namespace TranspoLink.Api.Extensions
             this IServiceCollection services,
             IConfiguration config)
         {
+
+            services.AddCors(options=>
+            {
+                options.AddPolicy("AllowAll", policy =>
+                {
+                    policy.AllowAnyOrigin()
+                    .AllowAnyMethod()
+                    .AllowAnyHeader();
+                });
+
+            });
+
+
+
+
+
+
             services.AddControllers();
             services.AddEndpointsApiExplorer();
 

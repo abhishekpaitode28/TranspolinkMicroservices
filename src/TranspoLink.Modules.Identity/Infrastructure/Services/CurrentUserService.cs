@@ -22,12 +22,12 @@ namespace TranspoLink.Modules.Identity.Infrastructure.Services
 
         private ClaimsPrincipal User => http.HttpContext?.User ?? new ClaimsPrincipal();
 
-        public int UserId
+        public Guid UserId
         {
             get
             {
                 var val = User?.FindFirstValue(AppConstants.JwtClaimUserId);
-                return val is null ? 0 : (int.TryParse(val, out var intId) ? intId : 0);
+                return val is null ? Guid.Empty:(Guid.TryParse(val, out var g) ? g : Guid.Empty);
             }
 
         }

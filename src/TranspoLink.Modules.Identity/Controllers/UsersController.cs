@@ -145,7 +145,7 @@ namespace TranspoLink.Modules.Identity.Controllers
         [HttpPost("Deactivate-User/{id:guid}")]
         [Authorize(Policy = AppConstants.PolicyAdmin)]
 
-        public async Task<IActionResult> DeactivateUser([FromBody] Guid id)
+        public async Task<IActionResult> DeactivateUser([FromRoute] Guid id)
         {
             await userService.DeactivateAsync(id, currUser.UserGuid, currUser.IpAddress);
             return Ok(ApiResponse<string>.Ok(null!, "User deactivated successfully"));
@@ -161,10 +161,9 @@ namespace TranspoLink.Modules.Identity.Controllers
             return Ok(ApiResponse<List<AuditLogDto>>.Ok(data, "Audit logs retrieved successfully."));
         }
 
-        [HttpGet("{id:guid}/audit-logs")]
+        [HttpGet("get-all/audit-logs")]
         [Authorize(Policy = AppConstants.PolicyCompliance)]
-        public async Task<IActionResult> GetAllAuditLogs(
-         Guid id, [FromQuery] int page = 1, [FromQuery] int pageSize = 20)
+        public async Task<IActionResult> GetAllAuditLog( [FromQuery] int page = 1, [FromQuery] int pageSize = 20)
         {
             var data = await auditService.GetAllAsync(page,pageSize);
             return Ok(ApiResponse<List<AuditLogDto>>.Ok(data, "Audit logs retrieved successfully."));
