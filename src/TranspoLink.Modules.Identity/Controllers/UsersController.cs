@@ -9,6 +9,7 @@ using TranspoLink.Modules.Identity.Application.Services;
 using TranspoLink.Modules.Identity.Infrastructure.Services;
 using TranspoLink.SharedKernel.Constants;
 using TranspoLink.SharedKernel.Enums;
+using TranspoLink.SharedKernel.Interfaces;
 using TranspoLink.SharedKernel.Response;
 
 namespace TranspoLink.Modules.Identity.Controllers
@@ -19,10 +20,10 @@ namespace TranspoLink.Modules.Identity.Controllers
     public class UsersController : ControllerBase
     {
         private readonly IUserService userService;
-        private readonly CurrentUserService currUser;
+        private readonly ICurrentUserService currUser;
         private readonly IAuditService auditService;
 
-        public UsersController(IUserService userService, CurrentUserService currUser, IAuditService auditService)
+        public UsersController(IUserService userService, ICurrentUserService currUser, IAuditService auditService)
         {
             this.userService = userService;
             this.currUser = currUser;
@@ -33,7 +34,7 @@ namespace TranspoLink.Modules.Identity.Controllers
         {
             var isAdmin = currUser.Role == UserRole.Admin.ToString();
             //it checks if the current user is trying to access their own data or if they are an admin. If neither condition is true, it throws an UnauthorizedAccessException, preventing unauthorized access to other users' data.
-            if (currUser.UserGuid != userId && !isAdmin)
+            if (currUser.UserId != userId && !isAdmin)
             {
                 throw new UnauthorizedAccessException("You are not authorized to perform this action.");
             }
@@ -43,7 +44,7 @@ namespace TranspoLink.Modules.Identity.Controllers
         //thiis  method is checkimg that the user is trying to access their own data. If the user is trying to access data that does not belong to them, it throws an UnauthorizedAccessException, preventing unauthorized access.
         private void EnsureSelf(Guid id)
         {
-            if (currUser.UserGuid != id)
+            if (currUser.UserId != id)
             {
                 throw new UnauthorizedAccessException("You are not authorized to perform this action.");
             }
@@ -72,7 +73,7 @@ namespace TranspoLink.Modules.Identity.Controllers
 
         public async Task<IActionResult> CreateUser([FromBody] CreateUserDto dto)
         {
-            var data = await userService.CreateUserAsync(dto, currUser.UserGuid, currUser.IpAddress);
+            var data = await userService.CreateUserAsync(dto, currUser.UserId, currUser.IpAddress);
             return Created(string.Empty, ApiResponse<UserInfoDto>.Ok(data, "User created successfully"));
         }
 
@@ -120,7 +121,7 @@ namespace TranspoLink.Modules.Identity.Controllers
 
         public async Task<IActionResult> AssignRole(Guid id, [FromBody] AssignRoleDto dto)
         {
-            var data = await userService.AssignRoleAsync(id, dto.Role, currUser.UserGuid, currUser.IpAddress);
+            var data = await userService.AssignRoleAsync(id, dto.Role, currUser.UserId, currUser.IpAddress);
             return Ok(ApiResponse<UserInfoDto>.Ok(data, "Role assigned successfully"));
         }
         /// <summary>
@@ -133,7 +134,7 @@ namespace TranspoLink.Modules.Identity.Controllers
         [Authorize(Policy = AppConstants.PolicyAdmin)]
         public async Task<IActionResult> Activate(Guid id)
         {
-            await userService.ActivateAsync(id,currUser.UserGuid,currUser.IpAddress);
+            await userService.ActivateAsync(id,currUser.UserId,currUser.IpAddress);
             return Ok(ApiResponse<object>.Ok(null!, "User activated successfully."));
         }
 
@@ -147,7 +148,7 @@ namespace TranspoLink.Modules.Identity.Controllers
 
         public async Task<IActionResult> DeactivateUser([FromRoute] Guid id)
         {
-            await userService.DeactivateAsync(id, currUser.UserGuid, currUser.IpAddress);
+            await userService.DeactivateAsync(id, currUser.UserId, currUser.IpAddress);
             return Ok(ApiResponse<string>.Ok(null!, "User deactivated successfully"));
 
         }
