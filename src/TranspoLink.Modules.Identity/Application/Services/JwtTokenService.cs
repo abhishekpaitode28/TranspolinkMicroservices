@@ -42,6 +42,7 @@ namespace TranspoLink.Modules.Identity.Application.Services
 
             foreach(var role in roles)
             {
+                claims.Add(new Claim(AppConstants.JwtClaimRole, role));
                 claims.Add(new Claim(ClaimTypes.Role, role));
             }
 
