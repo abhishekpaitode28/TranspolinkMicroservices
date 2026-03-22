@@ -18,10 +18,10 @@ namespace TranspoLink.Modules.Identity.Controllers
         private readonly IAuthService authService;
         private readonly ICurrentUserService currUser;
 
-        public AuthController(IAuthService authService, ICurrentDbContext currUser)
+        public AuthController(IAuthService authService, ICurrentUserService currUser)
         {
             this.authService = authService;
-            currUser = currUser;
+            this.currUser = currUser;
         }
 
 
