@@ -1,4 +1,5 @@
 using Microsoft.OpenApi.Models;
+using TranspoLink.Modules.Transport.Infrastructure.EF.DependencyInjection;
 
 namespace TranspoLink.Api.Extensions
 
@@ -69,15 +70,10 @@ namespace TranspoLink.Api.Extensions
 
                 }
 
+                });
             });
 
-
-
-
-            });
-
-
-
+            services.AddTransportModule(config);
 
             return services;
 
