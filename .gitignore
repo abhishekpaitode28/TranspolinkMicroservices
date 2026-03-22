@@ -11,4 +11,3 @@ appsettings.*.json
 !appsettings.json
 !appsettings.Development.json
 **/Migrations/
-/src/TranspoLink.Modules.Notification/Infrastructure
