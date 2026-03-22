@@ -41,10 +41,11 @@ namespace TranspoLink.Api.Middleware
 
             var statusCode = exception switch
             {
-                ValidationException => HttpStatusCode.UnprocessableEntity,
+                ValidationExceptions => HttpStatusCode.UnprocessableEntity,
                 NotFoundException=>HttpStatusCode.NotFound,
                 ForbiddenException=>HttpStatusCode.Forbidden,
-                UnauthorizedAccessException=>HttpStatusCode.UnprocessableEntity,
+                UnauthorizedAccessException=>HttpStatusCode.Unauthorized,
+                ConflictException=>HttpStatusCode.Conflict,
                 _=>HttpStatusCode.InternalServerError
             };
 

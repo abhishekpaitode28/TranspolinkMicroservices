@@ -1,10 +1,12 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore.Infrastructure;
 using TranspoLink.Modules.Identity.Application.DTOs;
 using TranspoLink.Modules.Identity.Application.Interfaces;
 using TranspoLink.Modules.Identity.Application.Services;
 using TranspoLink.Modules.Identity.Infrastructure.Services;
+using TranspoLink.SharedKernel.Interfaces;
 using TranspoLink.SharedKernel.Response;
 
 namespace TranspoLink.Modules.Identity.Controllers
@@ -14,13 +16,12 @@ namespace TranspoLink.Modules.Identity.Controllers
     public class AuthController : ControllerBase
     {
         private readonly IAuthService authService;
-        private readonly CurrentUserService currUser;
+        private readonly ICurrentUserService currUser;
 
-        public AuthController(IAuthService authService, CurrentUserService currUser)
+        public AuthController(IAuthService authService, ICurrentDbContext currUser)
         {
             this.authService = authService;
-            this.currUser = currUser;
-            this.currUser = currUser;
+            currUser = currUser;
         }
 
 
@@ -65,7 +66,7 @@ namespace TranspoLink.Modules.Identity.Controllers
         [Authorize]
         public async Task<IActionResult> LogoutFromAllDevices()
         {
-            await authService.LogoutAllAsync(currUser.UserGuid, currUser.IpAddress);
+            await authService.LogoutAllAsync(currUser.UserId, currUser.IpAddress);
             return Ok(ApiResponse<string>.Ok(null!, "Logged out from all devices successfully."));
         }
     }
