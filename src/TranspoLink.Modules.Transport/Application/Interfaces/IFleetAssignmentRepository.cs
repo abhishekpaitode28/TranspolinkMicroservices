@@ -22,8 +22,10 @@ namespace TranspoLink.Modules.Transport.Application.Interfaces
         Task<ApiResponse<IEnumerable<FleetAssignmentDto>>> GetAssignmentsByFleetIdAsync(Guid fleetId);
 
 
-      
+
         Task<ApiResponse<bool>> StartTripAsync(Guid assignmentId);
         Task<ApiResponse<bool>> CompleteTripAsync(Guid assignmentId);
+        Task<ApiResponse<bool>> ReportDelayAsync(Guid assignmentId, int delayMinutes);
+        Task<ApiResponse<IEnumerable<LiveFleetResponseDto>>> GetActiveFleetAsync();
     }
 }

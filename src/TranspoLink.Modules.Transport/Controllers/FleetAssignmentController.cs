@@ -6,7 +6,7 @@ using TranspoLink.Modules.Transport.Application.DTOs;
 using TranspoLink.Modules.Transport.Application.Interfaces;
 
 namespace TranspoLink.Modules.Transport.Controllers
-{   
+{
     [ApiController]
     [Route("api/[controller]")]
     public class FleetAssignmentController : ControllerBase
@@ -18,7 +18,7 @@ namespace TranspoLink.Modules.Transport.Controllers
             _service = service;
         }
 
-       
+
         [HttpPost]
         public async Task<IActionResult> Create([FromBody] CreateAssignmentRequestDto request)
         {
@@ -74,6 +74,20 @@ namespace TranspoLink.Modules.Transport.Controllers
         {
             var result = await _service.CompleteTripAsync(id);
             return result.Success ? Ok(result) : BadRequest(result);
+        }
+
+        [HttpPatch("{id:guid}/delay/{minutes:int}")]
+        public async Task<IActionResult> ReportDelay(Guid id, int minutes)
+        {
+            var result = await _service.ReportDelayAsync(id, minutes);
+            return result.Success ? Ok(result) : BadRequest(result);
+        }
+
+        [HttpGet("live-dashboard")]
+        public async Task<IActionResult> GetLiveDashboard()
+        {
+            var result = await _service.GetActiveFleetAsync();
+            return Ok(result);
         }
     }
 }

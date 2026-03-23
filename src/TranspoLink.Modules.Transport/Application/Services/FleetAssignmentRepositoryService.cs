@@ -32,6 +32,12 @@ namespace TranspoLink.Modules.Transport.Application.Services
             if (fleet == null || schedule == null)
                 return ApiResponse<FleetAssignmentDto>.Fail("Invalid ID", ["Fleet or Schedule ID does not exist."]);
 
+
+            if (fleet.Status == StatusType.UnderMaintenance)
+            {
+                return ApiResponse<FleetAssignmentDto>.Fail("Safety Violation",
+                    [$"Vehicle {fleet.Id} is currently Under Maintenance and cannot be assigned to a route."]);
+            }
             // NEW SYNC CHECK: Is the vehicle actually Available?
             // We only allow assignment if status is Available (8).
             if (fleet.Status != StatusType.Available)
@@ -65,7 +71,7 @@ namespace TranspoLink.Modules.Transport.Application.Services
                 .Include(a => a.Fleet)
                 .Include(a => a.Schedule)
                     .ThenInclude(s => s.Route)
-                .FirstAsync(a => a.Id == assignment.Id);
+                .FirstOrDefaultAsync(a => a.Id == assignment.Id);
 
             return ApiResponse<FleetAssignmentDto>.Ok(_mapper.Map<FleetAssignmentDto>(resultEntity));
         }
@@ -150,14 +156,75 @@ namespace TranspoLink.Modules.Transport.Application.Services
                 .Include(a => a.Schedule)
                 .FirstOrDefaultAsync(a => a.Id == assignmentId);
 
-            if (assignment == null) return ApiResponse<bool>.Fail("Assignment not found.");
+            if (assignment == null)
+                return ApiResponse<bool>.Fail("Assignment not found.");
 
-            // 4. Return to normal
-            assignment.Fleet.Status = StatusType.Available; // Back to Available
-            assignment.Schedule.Status = StatusType.Inactive; // Or a 'Completed' status if you add one
+            // 1. Safety Check: Ensure the related entities actually exist before updating
+            if (assignment.Fleet != null)
+            {
+                assignment.Fleet.Status = StatusType.Available; // Status 8
+            }
+
+            if (assignment.Schedule != null)
+            {
+                assignment.Schedule.Status = StatusType.Inactive; // Status 1
+
+                // Optional: Record the exact moment it was completed
+                assignment.Schedule.ArrivalTime = DateTime.UtcNow;
+            }
 
             await _context.SaveChangesAsync();
+
             return ApiResponse<bool>.Ok(true, "Trip completed. Vehicle is now Available.");
+        }
+
+        public async Task<ApiResponse<bool>> ReportDelayAsync(Guid assignmentId, int delayMinutes)
+        {
+            // 1. Fetch the assignment with the Schedule included
+            var assignment = await _context.FleetAssignments
+                .Include(a => a.Schedule)
+                .FirstOrDefaultAsync(a => a.Id == assignmentId);
+
+            if (assignment == null || assignment.Schedule == null)
+                return ApiResponse<bool>.Fail("Assignment or Schedule not found.");
+
+            // 2. Business Rule: Only allow delays for 'Active' or 'OnTime' trips
+            if (assignment.Schedule.Status == StatusType.Inactive)
+                return ApiResponse<bool>.Fail("Cannot report delay on a completed or inactive trip.");
+
+            // 3. Update Status to Delayed (Index 7 in your Enum)
+            assignment.Schedule.Status = StatusType.Delayed;
+
+            // 4. Update the ArrivalTime
+            // We add the delay to the existing ArrivalTime
+            assignment.Schedule.ArrivalTime = assignment.Schedule.ArrivalTime.AddMinutes(delayMinutes);
+
+            await _context.SaveChangesAsync();
+
+            return ApiResponse<bool>.Ok(true, $"Delay of {delayMinutes} mins reported. New Arrival: {assignment.Schedule.ArrivalTime:t}");
+        }
+
+        public async Task<ApiResponse<IEnumerable<LiveFleetResponseDto>>> GetActiveFleetAsync()
+        {
+            var activeAssignments = await _context.FleetAssignments
+                .Include(a => a.Fleet)
+                .Include(a => a.Schedule)
+                    .ThenInclude(s => s.Route)
+                .Where(a => a.Fleet.Status == StatusType.InService)
+                .OrderByDescending(a => a.Schedule.Status == StatusType.Delayed) // Show delays at the top!
+                .ToListAsync();
+
+            var result = activeAssignments.Select(a => new LiveFleetResponseDto
+            {
+                AssignmentId = a.Id,
+                VehicleType = a.Fleet.VehicleType,
+                RouteName = $"{a.Schedule.Route.StartPoint} to {a.Schedule.Route.Endpoint}",
+                ScheduledArrival = a.Schedule.ArrivalTime,
+                FleetStatus = a.Fleet.Status,
+                TripStatus = a.Schedule.Status
+            });
+
+            return ApiResponse<IEnumerable<LiveFleetResponseDto>>.Ok(result);
         }
     }
 }
