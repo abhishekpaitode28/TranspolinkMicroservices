@@ -1,15 +1,7 @@
 using Microsoft.OpenApi.Models;
-using Microsoft.EntityFrameworkCore;
-using FluentValidation;
-using AutoMapper;
-using FluentValidation.AspNetCore;
-using TranspoLink.Modules.Reporting.Infrastructure.EF;
-using TranspoLink.Modules.Reporting.Application.Interfaces;
-using TranspoLink.Modules.Reporting.Application.Services;
-using TranspoLink.Modules.Reporting.Application.Mappings;
-using TranspoLink.Modules.Reporting.Application.Validators;
-using TranspoLink.Modules.Reporting.Infrastructure.EF.Repositories;
-using TranspoLink.SharedKernel.Interfaces.Reporting;
+using TranspoLink.Modules.Compliance.Infrastructure.DependencyInjection;
+using TranspoLink.Modules.Identity.Infrastructure.DependencyInjection;
+using TranspoLink.Modules.Reporting.Infrastructure.DependencyInjection;
 
 namespace TranspoLink.Api.Extensions
 {
@@ -19,29 +11,61 @@ namespace TranspoLink.Api.Extensions
             this IServiceCollection services,
             IConfiguration config)
         {
+            // 1. Core API Services
             services.AddControllers();
             services.AddEndpointsApiExplorer();
 
-            // 1. Swagger
-            services.AddSwaggerGen(options =>
+            // 2. Cross-Origin Resource Sharing
+            services.AddCors(options =>
             {
-                options.SwaggerDoc("v1", new OpenApiInfo { Title = "TranspoLink API", Version = "v1" });
+                options.AddPolicy("AllowAll", policy =>
+                {
+                    policy.AllowAnyOrigin()
+                          .AllowAnyMethod()
+                          .AllowAnyHeader();
+                });
             });
 
-            // 2. DB
-            services.AddDbContext<ReportingDbContext>(options =>
-                options.UseSqlServer(config.GetConnectionString("Default")));
+            // 3. Swagger with JWT Security
+            services.AddSwaggerGen(options =>
+            {
+                options.SwaggerDoc("v1", new OpenApiInfo
+                {
+                    Title = "TranspoLink API",
+                    Version = "v1",
+                    Description = "API for TranspoLink application"
+                });
 
-            // 3. AutoMapper
-            services.AddAutoMapper(cfg => { }, typeof(ReportingMappingProfile).Assembly);
+                options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
+                {
+                    Name = "Authorization",
+                    Type = SecuritySchemeType.Http,
+                    Scheme = "Bearer",
+                    BearerFormat = "JWT",
+                    In = ParameterLocation.Header,
+                    Description = "JWT Authorization header using the Bearer scheme. Example: \"Authorization: Bearer {token}\""
+                });
 
-            // 4. Validation
-            services.AddFluentValidationAutoValidation();
-            services.AddValidatorsFromAssembly(typeof(ReportValidator).Assembly);
+                options.AddSecurityRequirement(new OpenApiSecurityRequirement
+                {
+                    {
+                        new OpenApiSecurityScheme
+                        {
+                            Reference = new OpenApiReference
+                            {
+                                Type = ReferenceType.SecurityScheme,
+                                Id = "Bearer"
+                            }
+                        },
+                        Array.Empty<string>()
+                    }
+                });
+            });
 
-            // 5. Unified Module Registration
-            services.AddScoped<IReportRepository, ReportRepository>();
-            services.AddScoped<IReportingService, ReportingService>();
+            // 4. Register Modules
+            services.AddReportingModule(config);
+            services.AddComplianceModule(config);
+            services.AddIdentityModule(config);
 
             return services;
         }
