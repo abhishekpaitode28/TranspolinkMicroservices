@@ -1,7 +1,15 @@
-
 using Microsoft.OpenApi.Models;
-using TranspoLink.Modules.Compliance.Infrastructure.DependencyInjection;
-using TranspoLink.Modules.Identity.Infrastructure.DependencyInjection;
+using Microsoft.EntityFrameworkCore;
+using FluentValidation;
+using AutoMapper;
+using FluentValidation.AspNetCore;
+using TranspoLink.Modules.Reporting.Infrastructure.EF;
+using TranspoLink.Modules.Reporting.Application.Interfaces;
+using TranspoLink.Modules.Reporting.Application.Services;
+using TranspoLink.Modules.Reporting.Application.Mappings;
+using TranspoLink.Modules.Reporting.Application.Validators;
+using TranspoLink.Modules.Reporting.Infrastructure.EF.Repositories;
+using TranspoLink.SharedKernel.Interfaces.Reporting;
 
 namespace TranspoLink.Api.Extensions
 {
@@ -11,66 +19,29 @@ namespace TranspoLink.Api.Extensions
             this IServiceCollection services,
             IConfiguration config)
         {
-
-            services.AddCors(options=>
-            {
-                options.AddPolicy("AllowAll", policy =>
-                {
-                    policy.AllowAnyOrigin()
-                    .AllowAnyMethod()
-                    .AllowAnyHeader();
-                });
-
-            });
-
-
-
-
-
-
             services.AddControllers();
             services.AddEndpointsApiExplorer();
 
+            // 1. Swagger
             services.AddSwaggerGen(options =>
             {
-                options.SwaggerDoc("v1", new OpenApiInfo
-                {
-                    Title = "TranspoLink API",
-                    Version = "v1",
-                    Description = "API for TranspoLink application"
-                });
-
-                options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
-                {
-                    Name = "Authorization",
-                    Type = SecuritySchemeType.Http,
-                    Scheme = "Bearer",
-                    BearerFormat = "JWT",
-                    In = ParameterLocation.Header,
-                    Description = "JWT Authorization header using the Bearer scheme. Example: \"Authorization: Bearer {token}\""
-                });
-
-                options.AddSecurityRequirement(new OpenApiSecurityRequirement
-            {
-                {
-                    new OpenApiSecurityScheme
-                    {
-                        Reference=new OpenApiReference
-                        {
-                            Type=ReferenceType.SecurityScheme,
-                            Id="Bearer"
-                        }
-                    },
-                    Array.Empty<string>()
-                }
+                options.SwaggerDoc("v1", new OpenApiInfo { Title = "TranspoLink API", Version = "v1" });
             });
 
+            // 2. DB
+            services.AddDbContext<ReportingDbContext>(options =>
+                options.UseSqlServer(config.GetConnectionString("Default")));
 
+            // 3. AutoMapper
+            services.AddAutoMapper(cfg => { }, typeof(ReportingMappingProfile).Assembly);
 
-            });
-            services.AddComplianceModule(config);
-            services.AddIdentityModule(config);
-            
+            // 4. Validation
+            services.AddFluentValidationAutoValidation();
+            services.AddValidatorsFromAssembly(typeof(ReportValidator).Assembly);
+
+            // 5. Unified Module Registration
+            services.AddScoped<IReportRepository, ReportRepository>();
+            services.AddScoped<IReportingService, ReportingService>();
 
             return services;
         }
