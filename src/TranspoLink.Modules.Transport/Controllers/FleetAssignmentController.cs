@@ -6,7 +6,7 @@ using TranspoLink.Modules.Transport.Application.DTOs;
 using TranspoLink.Modules.Transport.Application.Interfaces;
 
 namespace TranspoLink.Modules.Transport.Controllers
-{   
+{
     [ApiController]
     [Route("api/[controller]")]
     public class FleetAssignmentController : ControllerBase
@@ -18,7 +18,7 @@ namespace TranspoLink.Modules.Transport.Controllers
             _service = service;
         }
 
-       
+
         [HttpPost]
         public async Task<IActionResult> Create([FromBody] CreateAssignmentRequestDto request)
         {
