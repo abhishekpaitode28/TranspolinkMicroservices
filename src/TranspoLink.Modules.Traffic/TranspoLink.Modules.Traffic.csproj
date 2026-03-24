@@ -5,6 +5,12 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Remove="Application\Interfaces\ITrafficService.cs" />
+    <Compile Remove="Application\Mappings\TrafficMappingProfile.cs" />
+    <Compile Remove="Application\Services\TrafficService.cs" />
+    <Compile Remove="Controllers\TrafficController.cs" />
+  </ItemGroup>
+  <ItemGroup>
     <PackageReference Include="AutoMapper" Version="16.1.1" />
     <PackageReference Include="Microsoft.AspNetCore.Mvc.Core" Version="2.3.9" />
     <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.4" />

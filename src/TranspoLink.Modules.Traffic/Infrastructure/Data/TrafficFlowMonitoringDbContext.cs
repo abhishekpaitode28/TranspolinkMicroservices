@@ -11,8 +11,8 @@ namespace TranspoLink.Modules.Traffic.Infrastructure.Data
 
 		public TrafficFlowMonitoringDbContext(DbContextOptions<TrafficFlowMonitoringDbContext> options) : base(options) { }
 
-		//public DbSet<RoadSegment> RoadSegments { get; set; }
-		//public DbSet<TrafficFlow> TrafficFlows { get; set; }
+		public DbSet<RoadSegment> RoadSegments { get; set; }
+		public DbSet<TrafficFlow> TrafficFlows { get; set; }
 
 	}
 }
