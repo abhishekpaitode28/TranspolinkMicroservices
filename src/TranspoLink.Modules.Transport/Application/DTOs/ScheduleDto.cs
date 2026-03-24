@@ -1,4 +1,16 @@
-// Schedule DTO with route details included
-namespace TranspoLink;
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
 
-// TODO: Implement
+namespace TranspoLink.Modules.Transport.Application.DTOs
+{
+    public class ScheduleDto
+    {
+        public Guid Id { get; set; }
+        public Guid TransportID { get; set; }
+        public DateTime DepartureTime { get; set; }
+        public DateTime ArrivalTime { get; set; }
+        public string Status { get; set; } = string.Empty;
+
+    }
+}
