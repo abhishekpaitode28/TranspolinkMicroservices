@@ -16,3 +16,4 @@ public class ComplianceDbContextFactory : IDesignTimeDbContextFactory<Compliance
 		return new ComplianceDbContext(optionsBuilder.Options);
 	}
 }
+

@@ -7,8 +7,6 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddApplicationServices(builder.Configuration);
 
-builder.Services.AddIncidentModule(builder.Configuration);
-
 var app = builder.Build();
 
 app.UseApplicationPipeline(app.Environment);

@@ -14,7 +14,7 @@ public class ComplianceDbContextFactory : IDesignTimeDbContextFactory<ReportingD
 
         // For local development, you can hardcode it here just for the migration tool
 
-        optionsBuilder.UseSqlServer("Server=LTIN718754\\SQLEXPRESS2;Database=TranspoLink;Trusted_Connection=True;TrustServerCertificate=True;");
+        optionsBuilder.UseSqlServer("Server=LTIN718475\\SQLEXPRESS;Database=TranspoLink;Trusted_Connection=True;TrustServerCertificate=True;");
 
         return new ReportingDbContext(optionsBuilder.Options);
 

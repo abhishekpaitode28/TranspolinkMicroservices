@@ -1,8 +1,8 @@
 ﻿using FluentValidation;
-using FluentValidation.AspNetCore;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using TranspoLink.Modules.Reporting.Application.DTOs;
 using TranspoLink.Modules.Reporting.Application.Interfaces;
 using TranspoLink.Modules.Reporting.Application.Mappings;
 using TranspoLink.Modules.Reporting.Application.Services;
@@ -28,11 +28,12 @@ namespace TranspoLink.Modules.Reporting.Infrastructure.DependencyInjection
             // 3. AutoMapper (Specific to Reporting)
             services.AddAutoMapper(cfg => { }, typeof(ReportingMappingProfile).Assembly);
 
-            // 4. Validation (Specific to Reporting)
-            services.AddFluentValidationAutoValidation();
-            services.AddValidatorsFromAssembly(typeof(ReportValidator).Assembly);
+			// 4. Validation (Specific to Reporting)
+			//services.AddFluentValidationAutoValidation();
+			//services.AddValidatorsFromAssembly(typeof(ReportValidator).Assembly);
+			services.AddScoped<IValidator<ReportDto>, ReportValidator>();
 
-            return services;
+			return services;
         }
     }
 }
