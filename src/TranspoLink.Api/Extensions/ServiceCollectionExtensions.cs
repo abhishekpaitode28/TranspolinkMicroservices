@@ -4,6 +4,7 @@ using TranspoLink.Modules.Identity.Infrastructure.DependencyInjection;
 using TranspoLink.Modules.Incident.Infrastructure.DependencyInjection;
 using TranspoLink.Modules.Reporting.Infrastructure.DependencyInjection;
 using TranspoLink.Modules.Traffic.Infrastructure.DependencyInjection;
+using TranspoLink.Modules.Transport.Infrastructure.EF.DependencyInjection;
 
 namespace TranspoLink.Api.Extensions
 {
@@ -68,8 +69,9 @@ namespace TranspoLink.Api.Extensions
             services.AddReportingModule(config);
             services.AddComplianceModule(config);
             services.AddIdentityModule(config);
-			      services.AddIncidentModule(config);
+		    services.AddIncidentModule(config);
             services.AddTrafficModule(config);
+            services.AddTransportModule(config);
             return services;
         }
     }
