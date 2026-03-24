@@ -15,6 +15,9 @@ namespace TranspoLink.Modules.Transport.Application.Mappings
                       
 
             CreateMap<CreateScheduleRequestDto, Schedule>();
+
+            // Inside your MappingProfile Constructor
+            CreateMap<UpdateScheduleRequestDto, Schedule>();
         }
 
     }

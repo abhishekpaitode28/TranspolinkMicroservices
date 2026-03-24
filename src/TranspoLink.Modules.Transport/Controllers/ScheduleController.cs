@@ -4,6 +4,7 @@ using System.Text;
 using Microsoft.AspNetCore.Mvc;
 using TranspoLink.Modules.Transport.Application.DTOs;
 using TranspoLink.Modules.Transport.Application.Interfaces;
+using TranspoLink.SharedKernel.Response;
 
 namespace TranspoLink.Modules.Transport.Controllers
 {   
@@ -75,6 +76,25 @@ namespace TranspoLink.Modules.Transport.Controllers
             var result = await _service.GetSchedulesByRouteIdAsync(routeId);
 
             // Even if no schedules exist for that route, we return 200 OK with an empty list
+            return Ok(result);
+        }
+
+        [HttpPut("{id}")]
+        public async Task<IActionResult> UpdateSchedule(Guid id, [FromBody] UpdateScheduleRequestDto request)
+        {
+            if (id == Guid.Empty)
+            {
+                return BadRequest(ApiResponse<ScheduleDto>.Fail("Update Failed", ["Invalid Schedule ID."]));
+            }
+
+            var result = await _service.UpdateScheduleAsync(id, request);
+
+            if (!result.Success)
+            {
+                // Returns 400 for validation errors or 404 if not found
+                return BadRequest(result);
+            }
+
             return Ok(result);
         }
 
