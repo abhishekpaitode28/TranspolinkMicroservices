@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 using TranspoLink.SharedKernel.Entities;
 using TranspoLink.SharedKernel.Enums;
 
-namespace TranspoLink
+namespace TranspoLink.Modules.Transport.Domain.Entities
 {
     public class Schedule : BaseEntity
     {
@@ -19,8 +19,7 @@ namespace TranspoLink
 
         public StatusType Status { get; set; }
 
-        // Navigation property
-        //public TransportRoute? TRoute { get; set; }
+        public ICollection<FleetAssignment>? FleetAssignments { get; set; }
     }
 
 }
