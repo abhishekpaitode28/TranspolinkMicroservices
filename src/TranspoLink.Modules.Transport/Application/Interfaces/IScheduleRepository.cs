@@ -17,6 +17,8 @@ namespace TranspoLink.Modules.Transport.Application.Interfaces
         Task<ApiResponse<ScheduleDto>> GetScheduleByIdAsync(Guid id);
         Task<ApiResponse<bool>> DeleteScheduleAsync(Guid id);
 
+        Task<ApiResponse<ScheduleDto>> UpdateScheduleAsync(Guid id, UpdateScheduleRequestDto request);
+
 
     }
 }
