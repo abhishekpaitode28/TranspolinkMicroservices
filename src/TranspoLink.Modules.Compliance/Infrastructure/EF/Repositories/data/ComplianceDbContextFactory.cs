@@ -11,7 +11,7 @@ public class ComplianceDbContextFactory : IDesignTimeDbContextFactory<Compliance
 
 		// Use the same connection string name as your appsettings.json
 		// For local development, you can hardcode it here just for the migration tool
-		optionsBuilder.UseSqlServer("Server=LTIN717939\\SQLEXPRESS;Database=TranspoLink;Trusted_Connection=True;TrustServerCertificate=True;");
+		optionsBuilder.UseSqlServer("Server=LTIN718475\\SQLEXPRESS;Database=TranspoLink;Trusted_Connection=True;TrustServerCertificate=True;");
 
 		return new ComplianceDbContext(optionsBuilder.Options);
 	}

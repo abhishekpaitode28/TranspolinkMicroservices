@@ -1,15 +1,16 @@
-using TranspoLink.SharedKernel.Entities;
 
-namespace TranspoLink.Modules.Incident;
+using TranspoLink.SharedKernel.Entities;
+using TranspoLink.Modules.Incident.Domain.Enums;
+
+namespace TranspoLink.Modules.Incident.Domain.Entities;
+
 public class Incident : BaseEntity
 {
-    // ReporterID is a Logical Link to User Module's GUID
-    public Guid ReporterId { get; set; }
-    public string Type { get; set; } // Accident, Breakdown, Roadblock
-    public string Location { get; set; }
-    public DateTime Date { get; set; }
-    public string Status { get; set; }
+	public Guid ReporterId { get; set; }
+	public IncidentType Type { get; set; }
+	public string Location { get; set; } = string.Empty;
+	public DateTime Date { get; set; }
+	public IncidentStatus Status { get; set; } = IncidentStatus.Open;       // ← enum
 
-    // Navigation property for local module only
-    public virtual ICollection<Resolution> Resolutions { get; set; }
+	public virtual ICollection<Resolution> Resolutions { get; set; } = new List<Resolution>();
 }
