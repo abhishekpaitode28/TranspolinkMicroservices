@@ -71,7 +71,7 @@ namespace TranspoLink.Api.Extensions
 
             services.AddComplianceModule(config);
             services.AddIdentityModule(config);
-
+            
 
             return services;
         }
