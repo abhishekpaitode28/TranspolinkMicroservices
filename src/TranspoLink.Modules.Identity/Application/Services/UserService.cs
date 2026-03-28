@@ -75,7 +75,7 @@ namespace TranspoLink.Modules.Identity.Application.Services
 
             if (exists != null)
             {
-                throw new Exception($"User with email {dto.Email} already exists");
+                throw new ConflictException($"User with email {dto.Email} already exists.");
             }
 
             var user = new ApplicationUser
