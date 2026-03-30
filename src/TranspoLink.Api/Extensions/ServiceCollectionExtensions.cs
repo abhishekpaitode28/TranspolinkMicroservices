@@ -1,7 +1,10 @@
-
 using Microsoft.OpenApi.Models;
 using TranspoLink.Modules.Compliance.Infrastructure.DependencyInjection;
 using TranspoLink.Modules.Identity.Infrastructure.DependencyInjection;
+using TranspoLink.Modules.Incident.Infrastructure.DependencyInjection;
+using TranspoLink.Modules.Reporting.Infrastructure.DependencyInjection;
+using TranspoLink.Modules.Traffic.Infrastructure.DependencyInjection;
+using TranspoLink.Modules.Transport.Infrastructure.EF.DependencyInjection;
 
 namespace TranspoLink.Api.Extensions
 {
@@ -11,26 +14,22 @@ namespace TranspoLink.Api.Extensions
             this IServiceCollection services,
             IConfiguration config)
         {
+            // 1. Core API Services
+            services.AddControllers();
+            services.AddEndpointsApiExplorer();
 
-            services.AddCors(options=>
+            // 2. Cross-Origin Resource Sharing
+            services.AddCors(options =>
             {
                 options.AddPolicy("AllowAll", policy =>
                 {
                     policy.AllowAnyOrigin()
-                    .AllowAnyMethod()
-                    .AllowAnyHeader();
+                          .AllowAnyMethod()
+                          .AllowAnyHeader();
                 });
-
             });
 
-
-
-
-
-
-            services.AddControllers();
-            services.AddEndpointsApiExplorer();
-
+            // 3. Swagger with JWT Security
             services.AddSwaggerGen(options =>
             {
                 options.SwaggerDoc("v1", new OpenApiInfo
@@ -51,28 +50,26 @@ namespace TranspoLink.Api.Extensions
                 });
 
                 options.AddSecurityRequirement(new OpenApiSecurityRequirement
-            {
                 {
-                    new OpenApiSecurityScheme
                     {
-                        Reference=new OpenApiReference
+                        new OpenApiSecurityScheme
                         {
-                            Type=ReferenceType.SecurityScheme,
-                            Id="Bearer"
-                        }
-                    },
-                    Array.Empty<string>()
-                }
-            });
-
-
-
+                            Reference = new OpenApiReference
+                            {
+                                Type = ReferenceType.SecurityScheme,
+                                Id = "Bearer"
+                            }
+                        },
+                        Array.Empty<string>()
+                    }
+                });
             });
 
             services.AddComplianceModule(config);
             services.AddIdentityModule(config);
-            
-
+		        services.AddIncidentModule(config);
+            services.AddTrafficModule(config);
+            services.AddTransportModule(config);
             return services;
         }
     }
