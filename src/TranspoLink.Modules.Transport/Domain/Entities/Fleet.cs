@@ -2,16 +2,15 @@
 using TranspoLink.SharedKernel.Entities;
 using TranspoLink.SharedKernel.Enums;
 
-namespace TranspoLink.Modules.Transport.Domain.Entities
+namespace TranspoLink
 {
     public class Fleet:BaseEntity
     {
-        public Guid OperatorID { get; set; }
+        //public int FleetID { get; set; }
+        public int OperatorID { get; set; }
         public string? VehicleType { get; set; }
-        public decimal Capacity { get; set; }
+        public int Capacity { get; set; }
         public StatusType Status { get; set; }
-
-        public ICollection<FleetAssignment>? FleetAssignments { get; set; } 
     }
 
 }

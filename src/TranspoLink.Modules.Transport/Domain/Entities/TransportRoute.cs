@@ -2,12 +2,14 @@
 using TranspoLink.SharedKernel.Entities;
 using TranspoLink.SharedKernel.Enums;
 
-namespace TranspoLink.Modules.Transport.Domain.Entities
+namespace TranspoLink
 {
 
     public class TransportRoute: BaseEntity
     {
-        public Guid OperatorID { get; set; }
+      
+
+        public int OperatorID { get; set; }
 
         public string? Type { get; set; }
 
