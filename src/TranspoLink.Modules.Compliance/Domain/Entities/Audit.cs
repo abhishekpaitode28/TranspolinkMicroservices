@@ -7,6 +7,8 @@ namespace TranspoLink.Modules.Compliance.Entities;
 
 public class Audit : BaseEntity
 {
+	
+	
 	public Guid OfficerId { get; set; }
 
 	public string? Scope { get; set; } 

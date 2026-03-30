@@ -65,11 +65,9 @@ namespace TranspoLink.Api.Extensions
                 });
             });
 
-            // 4. Register Modules
-            services.AddReportingModule(config);
             services.AddComplianceModule(config);
             services.AddIdentityModule(config);
-		    services.AddIncidentModule(config);
+		        services.AddIncidentModule(config);
             services.AddTrafficModule(config);
             services.AddTransportModule(config);
             return services;
