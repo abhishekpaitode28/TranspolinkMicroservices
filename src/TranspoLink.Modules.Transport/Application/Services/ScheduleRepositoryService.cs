@@ -26,24 +26,24 @@ namespace TranspoLink.Modules.Transport.Application.Services
         }
         public async Task<ApiResponse<ScheduleDto>> CreateScheduleAsync(CreateScheduleRequestDto request)
         {
-            // 1. Validation: Ensure the Route from your DB image exists
+            // Ensure the Route from your DB image exists
             var routeExists = await _context.TransportRoutes.AnyAsync(r => r.Id == request.TransportID);
             if (!routeExists)
             {
                 return ApiResponse<ScheduleDto>.Fail("Creation Failed", [$"Route ID {request.TransportID} not found."]);
             }
 
-            // 2. Map Request -> Entity
+            //  Map Request -> Entity
             var entity = _mapper.Map<Schedule>(request);
 
             entity.Id = Guid.NewGuid();
             entity.CreatedAt = DateTime.UtcNow;
 
-            // 3. Persist directly to Context
+            // Persist directly to Context
             _context.Schedules.Add(entity);
             await _context.SaveChangesAsync();
 
-            // 4. Map back to DTO
+            // Map back to DTO
             var result = _mapper.Map<ScheduleDto>(entity);
             return ApiResponse<ScheduleDto>.Ok(result, "Schedule created and linked to route successfully.");
 
@@ -102,7 +102,7 @@ namespace TranspoLink.Modules.Transport.Application.Services
 
         public async Task<ApiResponse<ScheduleDto>> UpdateScheduleAsync(Guid id, UpdateScheduleRequestDto request)
         {
-            // 1. Fetch the existing schedule with its FleetAssignments
+            //  Fetch the existing schedule with its FleetAssignments
             var existingSchedule = await _context.Schedules
                 .Include(s => s.Route)
                 .Include(s => s.FleetAssignments) // Essential for releasing the bus
@@ -113,14 +113,14 @@ namespace TranspoLink.Modules.Transport.Application.Services
                 return ApiResponse<ScheduleDto>.Fail("Update Failed", ["Schedule not found."]);
             }
 
-            // 2. Validation: Ensure the new Route ID exists
+            // Ensure the new Route ID exists
             var routeExists = await _context.TransportRoutes.AnyAsync(r => r.Id == request.TransportID);
             if (!routeExists)
             {
                 return ApiResponse<ScheduleDto>.Fail("Update Failed", [$"Route ID {request.TransportID} not found."]);
             }
 
-            // 3. Sync Logic: If the status is changing to Inactive (1), release the associated Fleet
+            // If the status is changing to Inactive (1), release the associated Fleet
             if (request.Status == StatusType.Inactive && existingSchedule.Status != StatusType.Inactive)
             {
                 var activeAssignment = existingSchedule.FleetAssignments?
@@ -131,17 +131,16 @@ namespace TranspoLink.Modules.Transport.Application.Services
                     var fleet = await _context.Fleets.FindAsync(activeAssignment.FleetID);
                     if (fleet != null)
                     {
-                        fleet.Status = StatusType.Available; // Reset Bus to 8
+                        fleet.Status = StatusType.Available; 
                         fleet.UpdatedAt = DateTime.UtcNow;
                     }
                 }
             }
 
-            // 4. Map Request -> Existing Entity (AutoMapper magic)
             _mapper.Map(request, existingSchedule);
             existingSchedule.UpdatedAt = DateTime.UtcNow;
 
-            // 5. Persist & Return
+          
             try
             {
                 await _context.SaveChangesAsync();

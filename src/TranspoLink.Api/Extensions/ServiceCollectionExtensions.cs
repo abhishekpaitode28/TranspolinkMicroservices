@@ -3,6 +3,9 @@ using Microsoft.OpenApi.Models;
 using TranspoLink.Modules.Compliance.Infrastructure.DependencyInjection;
 using TranspoLink.Modules.Identity.Infrastructure.DependencyInjection;
 using TranspoLink.Modules.Incident.Infrastructure.DependencyInjection;
+using TranspoLink.Modules.Notification.Infrastructure.DependencyInjection;
+using TranspoLink.Modules.Traffic.Infrastructure.DependencyInjection;
+using TranspoLink.Modules.Transport.Infrastructure.EF.DependencyInjection;
 
 namespace TranspoLink.Api.Extensions
 {
@@ -73,8 +76,11 @@ namespace TranspoLink.Api.Extensions
 			services.AddComplianceModule(config);
 			services.AddIdentityModule(config);
 			services.AddIncidentModule(config);
+			services.AddTransportModule(config);
+			services.AddNotificationModule(config);
+			services.AddTrafficModule(config);
 
-			return services;
+            return services;
 		}
 	}
 }

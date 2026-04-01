@@ -4,6 +4,7 @@ namespace TranspoLink.Modules.Compliance.Controllers.Audits
 {
     [ApiController]
     [Route("api/audits")]
+    
     public class GetAllAuditsController : ControllerBase
     {
         private readonly IComplianceService _service;

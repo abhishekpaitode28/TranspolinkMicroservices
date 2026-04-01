@@ -8,7 +8,7 @@ using TranspoLink.Modules.Incident.Infrastructure.EF;
 
 namespace TranspoLink.Modules.Identity.Infrastructure.EF.Data
 {
-	public class ApplicationIdentityDbContextFactory : IDesignTimeDbContextFactory<IncidentDbContext>
+	public class IncidentDbContextDbContextFactory : IDesignTimeDbContextFactory<IncidentDbContext>
 	{
 		public IncidentDbContext CreateDbContext(string[] args)
 		{

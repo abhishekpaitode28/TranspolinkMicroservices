@@ -105,36 +105,41 @@ namespace TranspoLink.Modules.Identity.Application.Services
         {
             var user = await userManager.FindByEmailAsync(dto.Email);
 
-            if (user == null || !await userManager.CheckPasswordAsync(user, dto.Password))
+            
+            if (user == null)
             {
-
-                if (user != null)
-                {
-                    await userManager.AccessFailedAsync(user);
-
-                    await logService.LogAsync(user.Id, "Failed Login Attempt", "Auth", $"Failed login attempt for email {user.Email} due to invalid password", ipAddress);
-                }
-
                 throw new ValidationException("Invalid email or password.");
             }
 
+            
             if (await userManager.IsLockedOutAsync(user))
             {
-                await logService.LogAsync(user.Id, "Account Locked", "Auth", $"User account with email {user.Email} is locked out due to multiple failed login attempts", ipAddress);
+                await logService.LogAsync(user.Id, "Account Locked", "Auth",
+                    $"User account with email {user.Email} is locked out", ipAddress);
                 throw new ForbiddenException("Account is locked. Please try again later.");
             }
 
+           
             if (!user.isActive)
             {
                 throw new ForbiddenException("Account is inactive. Please contact support.");
             }
 
-            await userManager.ResetAccessFailedCountAsync(user);
+            
+            if (!await userManager.CheckPasswordAsync(user, dto.Password))
+            {
+                await userManager.AccessFailedAsync(user);
+                await logService.LogAsync(user.Id, "Failed Login Attempt", "Auth",
+                    $"Failed login attempt for email {user.Email}", ipAddress);
+                throw new ValidationException("Invalid email or password.");
+            }
 
-            await logService.LogAsync(user.Id, "User Logged In", "Auth", $"User with email {user.Email} logged in successfully", ipAddress);
+            // Step 5: Success — reset counter and issue token
+            await userManager.ResetAccessFailedCountAsync(user);
+            await logService.LogAsync(user.Id, "User Logged In", "Auth",
+                $"User with email {user.Email} logged in successfully", ipAddress);
 
             return await TokenIssuerAsync(user, ipAddress);
-
         }
 
         /// <summary>
