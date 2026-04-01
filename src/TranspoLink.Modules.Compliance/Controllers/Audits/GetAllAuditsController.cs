@@ -5,15 +5,15 @@ namespace TranspoLink.Modules.Compliance.Controllers.Audits
 {
     [ApiController]
     [Route("api/audits")]
-	[Authorize]
-	public class GetAllAuditsController : ControllerBase
+    [Authorize]
+    public class GetAllAuditsController : ControllerBase
     {
         private readonly IComplianceService _service;
         public GetAllAuditsController(IComplianceService service) => _service = service;
 
         [HttpGet]
-		[Authorize(Roles = "Admin,Compliance")]
-		public async Task<IActionResult> Handle()
+        [Authorize(Roles = "Admin,Compliance")]
+        public async Task<IActionResult> Handle()
         {
             var results = await _service.GetAllAuditsAsync();
             return Ok(results);

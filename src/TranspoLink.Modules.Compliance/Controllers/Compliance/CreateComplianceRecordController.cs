@@ -5,27 +5,27 @@ using TranspoLink.Modules.Compliance.Application.Services;
 
 namespace TranspoLink.Api.Controllers.Compliance
 {
-	[ApiController]
-	[Route("api/compliance-records")]
-	[Authorize]
-	public class CreateComplianceRecordController : ControllerBase
-	{
-		private readonly IComplianceRecordService _service;
+    [ApiController]
+    [Route("api/compliance-records")]
+    [Authorize]
+    public class CreateComplianceRecordController : ControllerBase
+    {
+        private readonly IComplianceRecordService _service;
 
-		public CreateComplianceRecordController(IComplianceRecordService service)
-		{
-			_service = service;
-		}
+        public CreateComplianceRecordController(IComplianceRecordService service)
+        {
+            _service = service;
+        }
 
-		[HttpPost]
-		[Authorize(Roles = "Admin,Compliance")]
-		public async Task<IActionResult> Handle([FromBody] NewComplianceRecordRequest request)
-		{
-			
-			var result = await _service.CreateRecordAsync(request);
+        [HttpPost]
+        [Authorize(Roles = "Admin,Compliance")]
+        public async Task<IActionResult> Handle([FromBody] NewComplianceRecordRequest request)
+        {
 
-			
-			return Ok(result);
-		}
-	}
+            var result = await _service.CreateRecordAsync(request);
+
+
+            return Ok(result);
+        }
+    }
 }
