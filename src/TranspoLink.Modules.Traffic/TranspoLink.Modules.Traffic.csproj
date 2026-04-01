@@ -24,4 +24,7 @@
   <ItemGroup>
     <ProjectReference Include="..\TranspoLink.SharedKernel\TranspoLink.SharedKernel.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Application\Validators\" />
+  </ItemGroup>
 </Project>

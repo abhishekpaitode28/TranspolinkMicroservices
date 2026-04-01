@@ -3,13 +3,13 @@ using TranspoLink.SharedKernel.Entities;
 
 public interface IRepository<T> where T : BaseEntity
 {
-    Task<T?> GetByIdAsync(Guid id);           // match implementation
+    Task<T?> GetByIdAsync(Guid id);      
     Task<IEnumerable<T>> GetAllAsync();
-    Task<IEnumerable<T>> FindAsync(Expression<Func<T, bool>> predicate); // add
+    Task<IEnumerable<T>> FindAsync(Expression<Func<T, bool>> predicate); 
     Task AddAsync(T entity);
     Task UpdateAsync(T entity);
-    Task DeleteAsync(T entity);               // match implementation
-    Task<int> CountAsync(Expression<Func<T, bool>>? predicate = null);   // add
-    IQueryable<T> Query();                    // add
+    Task DeleteAsync(T entity);              
+    Task<int> CountAsync(Expression<Func<T, bool>>? predicate = null);  
+    IQueryable<T> Query();                
     Task<int> SaveChangesAsync();
 }
