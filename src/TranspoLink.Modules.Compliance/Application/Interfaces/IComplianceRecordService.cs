@@ -8,7 +8,7 @@ namespace TranspoLink.Modules.Compliance.Application.Services
 		Task<ComplianceRecordResponseDto> CreateRecordAsync(NewComplianceRecordRequest request);
 
 		// Retrieves all individual records for a specific Audit session
-		Task<List<ComplianceRecordResponseDto>> GetRecordsByAuditAsync(Guid auditId);
+		Task<List<ComplianceRecordDto>> GetRecordsByAuditAsync(Guid auditId);
 
 		// Deletes a specific record by its unique ID
 		Task<bool> DeleteRecordAsync(Guid id);

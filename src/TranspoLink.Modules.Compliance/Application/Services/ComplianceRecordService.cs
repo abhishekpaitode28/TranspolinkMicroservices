@@ -1,4 +1,7 @@
-﻿using TranspoLink.Modules.Compliance.Application.DTOs;
+﻿using Microsoft.AspNetCore.Http;
+using TranspoLink.Modules.Compliance.Application.DTOs;
+using TranspoLink.Modules.Compliance.Application.Interfaces;
+using TranspoLink.Modules.Compliance.Application.Services;
 using TranspoLink.Modules.Compliance.Entities;
 using TranspoLink.Modules.Compliance.Infrastructure.Repositories;
 using TranspoLink.SharedKernel.Enums;
@@ -8,19 +11,36 @@ namespace TranspoLink.Modules.Compliance.Application.Services
 	public class ComplianceRecordService : IComplianceRecordService
 	{
 		private readonly IComplianceRecordRepository _repo;
+		private readonly IIncidentServiceClient _incidentClient;
+		private readonly ITransportServiceClient _transportClient;
+		private readonly IHttpContextAccessor _httpContextAccessor;
 
-		// Repository is injected via constructor
-		public ComplianceRecordService(IComplianceRecordRepository repo)
+		public ComplianceRecordService(
+			IComplianceRecordRepository repo,
+			IIncidentServiceClient incidentClient,
+			ITransportServiceClient transportClient,
+			IHttpContextAccessor httpContextAccessor)
 		{
 			_repo = repo;
+			_incidentClient = incidentClient;
+			_transportClient = transportClient;
+			_httpContextAccessor = httpContextAccessor;
 		}
 
-		public async Task<ComplianceRecordResponseDto> CreateRecordAsync(NewComplianceRecordRequest request)
+		// ── Helper: extract JWT from current request ──────────────────────────
+		private string GetToken() =>
+			_httpContextAccessor.HttpContext?
+				.Request.Headers["Authorization"]
+				.ToString()
+				.Replace("Bearer ", "")
+			?? string.Empty;
+
+		public async Task<ComplianceRecordResponseDto> CreateRecordAsync(
+			NewComplianceRecordRequest request)
 		{
-			// 1. Create the Entity from the Request DTO
 			var record = new ComplianceRecord
 			{
-				Id = Guid.NewGuid(), // From BaseEntity
+				Id = Guid.NewGuid(),
 				AuditId = request.AuditId,
 				EntityId = request.EntityId,
 				Type = request.Type,
@@ -29,15 +49,13 @@ namespace TranspoLink.Modules.Compliance.Application.Services
 				CreatedAt = DateTime.UtcNow
 			};
 
-			// 2. Perform DB Operation via Repository
 			await _repo.AddAsync(record);
 			await _repo.SaveChangesAsync();
 
-			// 3. Set the data into the Response DTO
 			return new ComplianceRecordResponseDto
 			{
 				Id = record.Id,
-				AuditId = record.AuditId.Value,
+				AuditId = record.AuditId!.Value,
 				EntityId = record.EntityId,
 				Type = record.Type,
 				Result = record.Result.ToString(),
@@ -46,22 +64,68 @@ namespace TranspoLink.Modules.Compliance.Application.Services
 			};
 		}
 
-		public async Task<List<ComplianceRecordResponseDto>> GetRecordsByAuditAsync(Guid auditId)
+		public async Task<List<ComplianceRecordDto>> GetRecordsByAuditAsync(Guid auditId)
 		{
-			// Fetch entities from Repo using the Audit relationship
 			var records = await _repo.GetByAuditIdAsync(auditId);
+			var token = GetToken();
+			var result = new List<ComplianceRecordDto>();
 
-			// Map list of entities to list of DTOs
-			return records.Select(r => new ComplianceRecordResponseDto
+			foreach (var r in records)
 			{
-				Id = r.Id,
-				AuditId = r.AuditId!.Value,
-				EntityId = r.EntityId,
-				Type = r.Type,
-				Result = r.Result.ToString(),
-				Notes = r.Notes,
-				Date = r.CreatedAt
-			}).ToList();
+				var dto = new ComplianceRecordDto
+				{
+					Id = r.Id,
+					EntityId = r.EntityId,
+					Type = r.Type,
+					Result = r.Result.ToString(),
+					Notes = r.Notes
+				};
+
+				// ── Enrich based on Type ──────────────────────────────────────
+				if (!string.IsNullOrEmpty(token))
+				{
+					// REPLACE WITH:
+					if (r.Type?.ToLower() == "incident")
+					{
+						var incident = await _incidentClient
+							.GetIncidentByIdAsync(r.EntityId, token);
+
+						if (incident != null)
+						{
+							// Convert IncidentType int to readable string
+							dto.IncidentType = incident.Type switch
+							{
+								0 => "Accident",
+								1 => "Breakdown",
+								2 => "Roadblock",
+								_ => "Unknown"
+							};
+
+							dto.IncidentLocation = incident.Location;
+
+							// Convert StatusType int using SharedKernel enum
+							dto.IncidentStatus = ((StatusType)incident.Status).ToString();
+						}
+					}
+					else if (r.Type?.ToLower() == "transport")
+					{
+						var route = await _transportClient
+							.GetRouteByIdAsync(r.EntityId, token);
+
+						if (route != null)
+						{
+							dto.RouteType = route.Type;
+							dto.RouteStartPoint = route.StartPoint;
+							dto.RouteEndPoint = route.Endpoint;  // ← Endpoint not EndPoint
+							dto.RouteStatus = ((StatusType)route.Status).ToString();
+						}
+					}
+				}
+
+				result.Add(dto);
+			}
+
+			return result;
 		}
 
 		public async Task<bool> DeleteRecordAsync(Guid id)

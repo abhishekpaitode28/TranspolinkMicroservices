@@ -1,23 +1,21 @@
 ﻿using Microsoft.EntityFrameworkCore;
-
 using Microsoft.EntityFrameworkCore.Design;
+using Microsoft.Extensions.Configuration;
 
 namespace TranspoLink.Modules.Reporting.Infrastructure.EF;
 
-public class ComplianceDbContextFactory : IDesignTimeDbContextFactory<ReportingDbContext>
+public class ReportingDbContextFactory : IDesignTimeDbContextFactory<ReportingDbContext>
 {
-    public ReportingDbContext CreateDbContext(string[] args)
-    {
-        var optionsBuilder = new DbContextOptionsBuilder<ReportingDbContext>();
+	public ReportingDbContext CreateDbContext(string[] args)
+	{
+		var config = new ConfigurationBuilder()
+			.SetBasePath(Directory.GetCurrentDirectory())
+			.AddJsonFile("appsettings.json", optional: false)
+			.Build();
 
-        // Use the same connection string name as your appsettings.json
+		var optionsBuilder = new DbContextOptionsBuilder<ReportingDbContext>();
+		optionsBuilder.UseSqlServer(config.GetConnectionString("Default"));
 
-        // For local development, you can hardcode it here just for the migration tool
-
-        optionsBuilder.UseSqlServer("Server=LTIN718475\\SQLEXPRESS;Database=TranspoLink;Trusted_Connection=True;TrustServerCertificate=True;");
-
-        return new ReportingDbContext(optionsBuilder.Options);
-
-    }
-
+		return new ReportingDbContext(optionsBuilder.Options);
+	}
 }

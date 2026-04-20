@@ -1,23 +1,23 @@
 <Solution>
   <Folder Name="/src/">
-    <Project Path="src/TranspoLink.Api/TranspoLink.Api.csproj" />
-    <Project Path="src/TranspoLink.SharedKernel/TranspoLink.SharedKernel.csproj" />
+    <Project Path="src/TranspoLink.Modules.Compliance/TranspoLink.Modules.Compliance.csproj" />
     <Project Path="src/TranspoLink.Modules.Identity/TranspoLink.Modules.Identity.csproj" />
     <Project Path="src/TranspoLink.Modules.Incident/TranspoLink.Modules.Incident.csproj" />
+    <Project Path="src/TranspoLink.Modules.Notification/TranspoLink.Modules.Notification.csproj" />
+    <Project Path="src/TranspoLink.Modules.Reporting/TranspoLink.Modules.Reporting.csproj" />
     <Project Path="src/TranspoLink.Modules.Traffic/TranspoLink.Modules.Traffic.csproj" />
     <Project Path="src/TranspoLink.Modules.Transport/TranspoLink.Modules.Transport.csproj" />
-    <Project Path="src/TranspoLink.Modules.Compliance/TranspoLink.Modules.Compliance.csproj" />
-    <Project Path="src/TranspoLink.Modules.Reporting/TranspoLink.Modules.Reporting.csproj" />
-    <Project Path="src/TranspoLink.Modules.Notification/TranspoLink.Modules.Notification.csproj" />
+    <Project Path="src/TranspoLink.SharedKernel/TranspoLink.SharedKernel.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/TranspoLink.Compliance.Tests/TranspoLink.Compliance.Tests.csproj" />
     <Project Path="tests/TranspoLink.Identity.Tests/TranspoLink.Identity.Tests.csproj" />
     <Project Path="tests/TranspoLink.Incident.Tests/TranspoLink.Incident.Tests.csproj" />
+    <Project Path="tests/TranspoLink.Integration.Tests/TranspoLink.Integration.Tests.csproj" />
+    <Project Path="tests/TranspoLink.Notification.Tests/TranspoLink.Notification.Tests.csproj" />
+    <Project Path="tests/TranspoLink.Reporting.Tests/TranspoLink.Reporting.Tests.csproj" />
     <Project Path="tests/TranspoLink.Traffic.Tests/TranspoLink.Traffic.Tests.csproj" />
     <Project Path="tests/TranspoLink.Transport.Tests/TranspoLink.Transport.Tests.csproj" />
-    <Project Path="tests/TranspoLink.Compliance.Tests/TranspoLink.Compliance.Tests.csproj" />
-    <Project Path="tests/TranspoLink.Reporting.Tests/TranspoLink.Reporting.Tests.csproj" />
-    <Project Path="tests/TranspoLink.Notification.Tests/TranspoLink.Notification.Tests.csproj" />
-    <Project Path="tests/TranspoLink.Integration.Tests/TranspoLink.Integration.Tests.csproj" />
   </Folder>
+  <Project Path="src/TranspoLink.Gateway/TranspoLink.Gateway.csproj" Id="92fe5c9b-2c27-45ee-b160-96a0edbdbbbc" />
 </Solution>

@@ -1,7 +1,5 @@
 ﻿using FluentValidation;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.DependencyInjection;
 using TranspoLink.Modules.Incident.Application.DTOs;
 using TranspoLink.Modules.Incident.Application.Interfaces;
 using TranspoLink.Modules.Incident.Application.Mappings;
@@ -11,6 +9,7 @@ using TranspoLink.Modules.Incident.Application.Validators.Resolution;
 using TranspoLink.Modules.Incident.Infrastructure.EF;
 using TranspoLink.Modules.Incident.Infrastructure.EF.Repositories;
 using TranspoLink.SharedKernel.Interfaces;
+using TranspoLink.Modules.Incident.Infrastructure.Services;
 using IncidentEntity = TranspoLink.Modules.Incident.Domain.Entities.Incident;
 using ResolutionEntity = TranspoLink.Modules.Incident.Domain.Entities.Resolution;
 
@@ -18,7 +17,9 @@ namespace TranspoLink.Modules.Incident.Infrastructure.DependencyInjection;
 
 public static class IncidentServiceExtension
 {
-	public static IServiceCollection AddIncidentModule(this IServiceCollection services, IConfiguration configuration)
+	public static IServiceCollection AddIncidentModule(
+		this IServiceCollection services,
+		IConfiguration configuration)
 	{
 		// 1. DbContext
 		services.AddDbContext<IncidentDbContext>(options =>
@@ -47,9 +48,16 @@ public static class IncidentServiceExtension
 		services.AddScoped<IValidator<UpdateResolutionDto>, UpdateResolutionValidator>();
 		services.AddScoped<IValidator<UpdateResolutionStatusDto>, UpdateResolutionStatusValidator>();
 
-		// 6. Controllers from this module
-		services.AddControllers()
-			.AddApplicationPart(typeof(IncidentEntity).Assembly);
+		// 6. CurrentUserService
+		//    ICurrentUserService reads the JWT claims from HttpContext.
+		//    In the monolith this was registered by the Identity module.
+		//    Each microservice must register it independently.
+		services.AddHttpContextAccessor();
+		services.AddScoped<ICurrentUserService, CurrentUserService>();
+
+		// NOTE: AddApplicationPart() removed.
+		//       It was only needed when the API host loaded controllers
+		//       from a foreign assembly. Controllers now run in the same host.
 
 		return services;
 	}

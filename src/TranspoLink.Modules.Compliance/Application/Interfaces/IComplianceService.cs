@@ -1,3 +1,5 @@
+using TranspoLink.Modules.Compliance.Application.DTOs;
+
 public interface IComplianceService
 {
 	Task<List<AuditDto>> GetAllAuditsAsync();

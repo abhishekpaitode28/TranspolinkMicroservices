@@ -6,16 +6,19 @@ namespace TranspoLink.Modules.Traffic.Infrastructure.Data
 {
 	public class TrafficDbContextFactory : IDesignTimeDbContextFactory<TrafficFlowMonitoringDbContext>
 	{
-		public TrafficFlowMonitoringDbContext CreateDbContext(string[] args) 
+		public TrafficFlowMonitoringDbContext CreateDbContext(string[] args)
 		{
+			// Reads appsettings.json from the current module folder
+			// No dependency on TranspoLink.Api
 			var config = new ConfigurationBuilder()
-				.SetBasePath(Path.Combine(Directory.GetCurrentDirectory(), "../TranspoLink.Api"))
-				.AddJsonFile("appsettings.json")
+				.SetBasePath(Directory.GetCurrentDirectory())
+				.AddJsonFile("appsettings.json", optional: false)
 				.Build();
+
 			var optionsBuilder = new DbContextOptionsBuilder<TrafficFlowMonitoringDbContext>();
 			optionsBuilder.UseSqlServer(config.GetConnectionString("Default"));
-			return new TrafficFlowMonitoringDbContext(optionsBuilder.Options);
 
+			return new TrafficFlowMonitoringDbContext(optionsBuilder.Options);
 		}
 	}
 }
